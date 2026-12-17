@@ -11,6 +11,7 @@ DS_EN_IEC_62443*
 data/raw/
 data/cache/
 data/staging/
+data/normalized/
 
 # Local tools & unpacked archives
 tools/loveer/

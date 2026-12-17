@@ -1,0 +1,1718 @@
+{
+  "standard_id": "IEC-62443-4-2",
+  "standard_name": "IEC 62443-4-2:2019 \u2014 Technical security requirements for IACS components",
+  "edition": "2019",
+  "paraphrase_notice": "Official requirement identifiers, titles, and SL capability mappings are retained; all requirement descriptions are freshly paraphrased and contain no verbatim copyrighted IEC text.",
+  "foundational_requirements": [
+    {
+      "id": "FR 1",
+      "clause": "5",
+      "title": "Identification and authentication control",
+      "paraphrased_description": "Controls ensuring that all human users, software processes, and devices are uniquely identified and authenticated before accessing control system resources."
+    },
+    {
+      "id": "FR 2",
+      "clause": "6",
+      "title": "Use control",
+      "paraphrased_description": "Controls enforcing least-privilege authorization, session management, mobile code restrictions, and auditable event logging for authenticated entities."
+    },
+    {
+      "id": "FR 3",
+      "clause": "7",
+      "title": "System integrity",
+      "paraphrased_description": "Controls safeguarding the integrity of control system communications, software, firmware, inputs, sessions, and audit records against unauthorized modification."
+    },
+    {
+      "id": "FR 4",
+      "clause": "8",
+      "title": "Data confidentiality",
+      "paraphrased_description": "Controls protecting the confidentiality of sensitive operational and security data at rest, in transit, and upon disposal through sound cryptography."
+    },
+    {
+      "id": "FR 5",
+      "clause": "9",
+      "title": "Restricted data flow",
+      "paraphrased_description": "Controls segmenting control system networks into security zones and enforcing strict boundary filtering across conduits to restrict data flow."
+    },
+    {
+      "id": "FR 6",
+      "clause": "10",
+      "title": "Timely response to events",
+      "paraphrased_description": "Controls providing continuous security monitoring and timely access to audit logs so anomalous events can be detected and investigated promptly."
+    },
+    {
+      "id": "FR 7",
+      "clause": "11",
+      "title": "Resource availability",
+      "paraphrased_description": "Controls preserving the availability and resilience of control system resources against denial of service, resource exhaustion, misconfiguration, and failure."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "CR 1.1",
+      "clause": "5.3",
+      "fr_id": "FR 1",
+      "base_number": "1.1",
+      "component_type": "common",
+      "title": "Human user identification and authentication",
+      "paraphrased_description": "[Component] Verify the identity of human operators across every interactive interface to support least privilege and separation of duties.",
+      "security_levels": {
+        "SL1": "CR 1.1",
+        "SL2": "CR 1.1 (1)",
+        "SL3": "CR 1.1 (1) (2)",
+        "SL4": "CR 1.1 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 1.1 RE(1)",
+          "number": 1,
+          "title": "Unique identification and authentication",
+          "paraphrased_description": "Enhancement to CR 1.1 (Human user identification and authentication) strengthening capability for: unique identification and authentication."
+        },
+        {
+          "id": "CR 1.1 RE(2)",
+          "number": 2,
+          "title": "Multifactor authentication for all interfaces",
+          "paraphrased_description": "Enhancement to CR 1.1 (Human user identification and authentication) strengthening capability for: multifactor authentication for all interfaces."
+        }
+      ]
+    },
+    {
+      "id": "CR 1.2",
+      "clause": "5.4",
+      "fr_id": "FR 1",
+      "base_number": "1.2",
+      "component_type": "common",
+      "title": "Software process and device identification and authentication",
+      "paraphrased_description": "[Component] Identify and authenticate software processes and devices across all system interfaces prior to granting operational access.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "CR 1.2",
+        "SL3": "CR 1.2 (1)",
+        "SL4": "CR 1.2 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 1.2 RE(1)",
+          "number": 1,
+          "title": "Unique identification and authentication",
+          "paraphrased_description": "Enhancement to CR 1.2 (Software process and device identification and authentication) strengthening capability for: unique identification and authentication."
+        }
+      ]
+    },
+    {
+      "id": "CR 1.3",
+      "clause": "5.5",
+      "fr_id": "FR 1",
+      "base_number": "1.3",
+      "component_type": "common",
+      "title": "Account management",
+      "paraphrased_description": "[Component] Support lifecycle administration of user, device, and service accounts including creation, modification, activation, and revocation.",
+      "security_levels": {
+        "SL1": "CR 1.3",
+        "SL2": "CR 1.3",
+        "SL3": "CR 1.3",
+        "SL4": "CR 1.3"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 1.4",
+      "clause": "5.6",
+      "fr_id": "FR 1",
+      "base_number": "1.4",
+      "component_type": "common",
+      "title": "Identifier management",
+      "paraphrased_description": "[Component] Manage unique identifiers for users, groups, roles, and interfaces so identities remain unambiguous and traceable.",
+      "security_levels": {
+        "SL1": "CR 1.4",
+        "SL2": "CR 1.4",
+        "SL3": "CR 1.4",
+        "SL4": "CR 1.4"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 1.5",
+      "clause": "5.7",
+      "fr_id": "FR 1",
+      "base_number": "1.5",
+      "component_type": "common",
+      "title": "Authenticator management",
+      "paraphrased_description": "[Component] Protect authenticators throughout their lifecycle, including secure initialization, storage, rotation, and replacement of defaults.",
+      "security_levels": {
+        "SL1": "CR 1.5",
+        "SL2": "CR 1.5",
+        "SL3": "CR 1.5 (1)",
+        "SL4": "CR 1.5 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 1.5 RE(1)",
+          "number": 1,
+          "title": "Hardware security for authenticators",
+          "paraphrased_description": "Enhancement to CR 1.5 (Authenticator management) strengthening capability for: hardware security for authenticators."
+        }
+      ]
+    },
+    {
+      "id": "CR 1.6",
+      "clause": "5.8",
+      "fr_id": "FR 1",
+      "base_number": "1.6",
+      "component_type": "common",
+      "title": "Wireless access management",
+      "paraphrased_description": "[Component] Identify and authenticate all users and devices connecting over wireless links before permitting network or component access.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 1.7",
+      "clause": "5.9",
+      "fr_id": "FR 1",
+      "base_number": "1.7",
+      "component_type": "common",
+      "title": "Strength of password-based authentication",
+      "paraphrased_description": "[Component] Enforce configurable password strength rules covering length, complexity, and resistance to guessing for password-based logins.",
+      "security_levels": {
+        "SL1": "CR 1.7",
+        "SL2": "CR 1.7",
+        "SL3": "CR 1.7 (1)",
+        "SL4": "CR 1.7 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 1.7 RE(1)",
+          "number": 1,
+          "title": "Password generation and lifetime restrictions for human users",
+          "paraphrased_description": "Enhancement to CR 1.7 (Strength of password-based authentication) strengthening capability for: password generation and lifetime restrictions for human users."
+        },
+        {
+          "id": "CR 1.7 RE(2)",
+          "number": 2,
+          "title": "Password lifetime restrictions for all users (human, software process, or device)",
+          "paraphrased_description": "Enhancement to CR 1.7 (Strength of password-based authentication) strengthening capability for: password lifetime restrictions for all users (human, software process, or device)."
+        }
+      ]
+    },
+    {
+      "id": "CR 1.8",
+      "clause": "5.10",
+      "fr_id": "FR 1",
+      "base_number": "1.8",
+      "component_type": "common",
+      "title": "Public key infrastructure certificates",
+      "paraphrased_description": "[Component] Operate and validate public key infrastructure (PKI) certificates according to established certificate management practices.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "CR 1.8",
+        "SL3": "CR 1.8",
+        "SL4": "CR 1.8"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 1.9",
+      "clause": "5.11",
+      "fr_id": "FR 1",
+      "base_number": "1.9",
+      "component_type": "common",
+      "title": "Strength of public key-based authentication",
+      "paraphrased_description": "[Component] Validate public key certificates, revocation status, and private key binding when using asymmetric authentication.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "CR 1.9",
+        "SL3": "CR 1.9 (1)",
+        "SL4": "CR 1.9 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 1.9 RE(1)",
+          "number": 1,
+          "title": "Hardware security for public key-based authentication",
+          "paraphrased_description": "Enhancement to CR 1.9 (Strength of public key-based authentication) strengthening capability for: hardware security for public key-based authentication."
+        }
+      ]
+    },
+    {
+      "id": "CR 1.10",
+      "clause": "5.12",
+      "fr_id": "FR 1",
+      "base_number": "1.10",
+      "component_type": "common",
+      "title": "Authenticator feedback",
+      "paraphrased_description": "[Component] Mask or obscure authentication secrets during entry so credentials are not exposed to onlookers or logs.",
+      "security_levels": {
+        "SL1": "CR 1.10",
+        "SL2": "CR 1.10",
+        "SL3": "CR 1.10",
+        "SL4": "CR 1.10"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 1.11",
+      "clause": "5.13",
+      "fr_id": "FR 1",
+      "base_number": "1.11",
+      "component_type": "common",
+      "title": "Unsuccessful login attempts",
+      "paraphrased_description": "[Component] Limit consecutive failed login attempts via throttling or temporary lockout while preserving safe operational availability.",
+      "security_levels": {
+        "SL1": "CR 1.11",
+        "SL2": "CR 1.11",
+        "SL3": "CR 1.11",
+        "SL4": "CR 1.11"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 1.12",
+      "clause": "5.14",
+      "fr_id": "FR 1",
+      "base_number": "1.12",
+      "component_type": "common",
+      "title": "System use notification",
+      "paraphrased_description": "[Component] Present a configurable security and authorized-use banner before granting interactive access.",
+      "security_levels": {
+        "SL1": "CR 1.12",
+        "SL2": "CR 1.12",
+        "SL3": "CR 1.12",
+        "SL4": "CR 1.12"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 1.13",
+      "clause": "5.15",
+      "fr_id": "FR 1",
+      "base_number": "1.13",
+      "component_type": "common",
+      "title": "Access via untrusted networks",
+      "paraphrased_description": "[Component] Monitor, authorize, and tightly control all access paths originating from untrusted or external networks.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 1.14",
+      "clause": "5.16",
+      "fr_id": "FR 1",
+      "base_number": "1.14",
+      "component_type": "common",
+      "title": "Strength of symmetric key-based authentication",
+      "paraphrased_description": "[Component] Enforce strong cryptographic practices and key protection when relying on symmetric-key authentication.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "CR 1.14",
+        "SL3": "CR 1.14 (1)",
+        "SL4": "CR 1.14 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 1.14 RE(1)",
+          "number": 1,
+          "title": "Hardware security for symmetric key-based authentication",
+          "paraphrased_description": "Enhancement to CR 1.14 (Strength of symmetric key-based authentication) strengthening capability for: hardware security for symmetric key-based authentication."
+        }
+      ]
+    },
+    {
+      "id": "CR 2.1",
+      "clause": "6.3",
+      "fr_id": "FR 2",
+      "base_number": "2.1",
+      "component_type": "common",
+      "title": "Authorization enforcement",
+      "paraphrased_description": "[Component] Enforce role- or attribute-based authorization checks on all interfaces so entities can perform only permitted actions.",
+      "security_levels": {
+        "SL1": "CR 2.1",
+        "SL2": "CR 2.1 (1) (2)",
+        "SL3": "CR 2.1 (1) (2) (3)",
+        "SL4": "CR 2.1 (1) (2) (3) (4)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 2.1 RE(1)",
+          "number": 1,
+          "title": "Authorization enforcement for all users (humans, software processes and devices)",
+          "paraphrased_description": "Enhancement to CR 2.1 (Authorization enforcement) strengthening capability for: authorization enforcement for all users (humans, software processes and devices)."
+        },
+        {
+          "id": "CR 2.1 RE(2)",
+          "number": 2,
+          "title": "Permission mapping to roles",
+          "paraphrased_description": "Enhancement to CR 2.1 (Authorization enforcement) strengthening capability for: permission mapping to roles."
+        },
+        {
+          "id": "CR 2.1 RE(3)",
+          "number": 3,
+          "title": "Supervisor override",
+          "paraphrased_description": "Enhancement to CR 2.1 (Authorization enforcement) strengthening capability for: supervisor override."
+        },
+        {
+          "id": "CR 2.1 RE(4)",
+          "number": 4,
+          "title": "Dual approval",
+          "paraphrased_description": "Enhancement to CR 2.1 (Authorization enforcement) strengthening capability for: dual approval."
+        }
+      ]
+    },
+    {
+      "id": "CR 2.2",
+      "clause": "6.4",
+      "fr_id": "FR 2",
+      "base_number": "2.2",
+      "component_type": "common",
+      "title": "Wireless use control",
+      "paraphrased_description": "[Component] Authorize, monitor, and restrict operational usage of wireless communication interfaces.",
+      "security_levels": {
+        "SL1": "CR 2.2",
+        "SL2": "CR 2.2",
+        "SL3": "CR 2.2",
+        "SL4": "CR 2.2"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 2.3",
+      "clause": "6.5",
+      "fr_id": "FR 2",
+      "base_number": "2.3",
+      "component_type": "common",
+      "title": "Use control for portable and mobile devices",
+      "paraphrased_description": "[Component] Control and restrict the connection and operational use of portable and mobile devices.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 2.4",
+      "clause": "6.6",
+      "fr_id": "FR 2",
+      "base_number": "2.4",
+      "component_type": "common",
+      "title": "Mobile code",
+      "paraphrased_description": "[Component] Restrict, authenticate, and govern the execution of mobile code such as scripts, applets, or downloadable logic.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 2.5",
+      "clause": "6.7",
+      "fr_id": "FR 2",
+      "base_number": "2.5",
+      "component_type": "common",
+      "title": "Session lock",
+      "paraphrased_description": "[Component] Automatically lock interactive user sessions after a configurable period of inactivity or upon manual request.",
+      "security_levels": {
+        "SL1": "CR 2.5",
+        "SL2": "CR 2.5",
+        "SL3": "CR 2.5",
+        "SL4": "CR 2.5"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 2.6",
+      "clause": "6.8",
+      "fr_id": "FR 2",
+      "base_number": "2.6",
+      "component_type": "common",
+      "title": "Remote session termination",
+      "paraphrased_description": "[Component] Automatically terminate idle remote sessions after a defined timeout period or when explicitly ended.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "CR 2.6",
+        "SL3": "CR 2.6",
+        "SL4": "CR 2.6"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 2.7",
+      "clause": "6.9",
+      "fr_id": "FR 2",
+      "base_number": "2.7",
+      "component_type": "common",
+      "title": "Concurrent session control",
+      "paraphrased_description": "[Component] Enforce configurable limits on the number of simultaneous active sessions per user or interface.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "Not selected",
+        "SL3": "CR 2.7",
+        "SL4": "CR 2.7"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 2.8",
+      "clause": "6.10",
+      "fr_id": "FR 2",
+      "base_number": "2.8",
+      "component_type": "common",
+      "title": "Auditable events",
+      "paraphrased_description": "[Component] Generate structured security audit records for authentication, access control, configuration, and security-relevant events.",
+      "security_levels": {
+        "SL1": "CR 2.8",
+        "SL2": "CR 2.8",
+        "SL3": "CR 2.8",
+        "SL4": "CR 2.8"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 2.9",
+      "clause": "6.11",
+      "fr_id": "FR 2",
+      "base_number": "2.9",
+      "component_type": "common",
+      "title": "Audit storage capacity",
+      "paraphrased_description": "[Component] Allocate sufficient audit log storage capacity and warn operators before storage thresholds are exhausted.",
+      "security_levels": {
+        "SL1": "CR 2.9",
+        "SL2": "CR 2.9",
+        "SL3": "CR 2.9 (1)",
+        "SL4": "CR 2.9 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 2.9 RE(1)",
+          "number": 1,
+          "title": "Warn when audit record storage capacity threshold reached",
+          "paraphrased_description": "Enhancement to CR 2.9 (Audit storage capacity) strengthening capability for: warn when audit record storage capacity threshold reached."
+        }
+      ]
+    },
+    {
+      "id": "CR 2.10",
+      "clause": "6.12",
+      "fr_id": "FR 2",
+      "base_number": "2.10",
+      "component_type": "common",
+      "title": "Response to audit processing failures",
+      "paraphrased_description": "[Component] Alert operators and handle audit logging failures gracefully without silently losing visibility or compromising safety.",
+      "security_levels": {
+        "SL1": "CR 2.10",
+        "SL2": "CR 2.10",
+        "SL3": "CR 2.10",
+        "SL4": "CR 2.10"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 2.11",
+      "clause": "6.13",
+      "fr_id": "FR 2",
+      "base_number": "2.11",
+      "component_type": "common",
+      "title": "Timestamps",
+      "paraphrased_description": "[Component] Attach accurate, synchronized timestamps to all generated security audit records.",
+      "security_levels": {
+        "SL1": "CR 2.11",
+        "SL2": "CR 2.11 (1)",
+        "SL3": "CR 2.11 (1)",
+        "SL4": "CR 2.11 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 2.11 RE(1)",
+          "number": 1,
+          "title": "Time synchronization",
+          "paraphrased_description": "Enhancement to CR 2.11 (Timestamps) strengthening capability for: time synchronization."
+        },
+        {
+          "id": "CR 2.11 RE(2)",
+          "number": 2,
+          "title": "Protection of time source integrity",
+          "paraphrased_description": "Enhancement to CR 2.11 (Timestamps) strengthening capability for: protection of time source integrity."
+        }
+      ]
+    },
+    {
+      "id": "CR 2.12",
+      "clause": "6.14",
+      "fr_id": "FR 2",
+      "base_number": "2.12",
+      "component_type": "common",
+      "title": "Non-repudiation",
+      "paraphrased_description": "[Component] Provide tamper-evident proof that specific actions or transactions were performed by a particular entity.",
+      "security_levels": {
+        "SL1": "CR 2.12",
+        "SL2": "CR 2.12",
+        "SL3": "CR 2.12",
+        "SL4": "CR 2.12 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 2.12 RE(1)",
+          "number": 1,
+          "title": "Non-repudiation for all users",
+          "paraphrased_description": "Enhancement to CR 2.12 (Non-repudiation) strengthening capability for: non-repudiation for all users."
+        }
+      ]
+    },
+    {
+      "id": "CR 2.13",
+      "clause": "6.15",
+      "fr_id": "FR 2",
+      "base_number": "2.13",
+      "component_type": "common",
+      "title": "Use of physical diagnostic and test interfaces",
+      "paraphrased_description": "[Component] Restrict and authenticate access to physical diagnostic, debugging, and test interfaces such as JTAG or UART.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 3.1",
+      "clause": "7.3",
+      "fr_id": "FR 3",
+      "base_number": "3.1",
+      "component_type": "common",
+      "title": "Communication integrity",
+      "paraphrased_description": "[Component] Protect the integrity of transmitted information against unauthorized alteration or injection across communication channels.",
+      "security_levels": {
+        "SL1": "CR 3.1",
+        "SL2": "CR 3.1 (1)",
+        "SL3": "CR 3.1 (1)",
+        "SL4": "CR 3.1 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 3.1 RE(1)",
+          "number": 1,
+          "title": "Communication authentication",
+          "paraphrased_description": "Enhancement to CR 3.1 (Communication integrity) strengthening capability for: communication authentication."
+        }
+      ]
+    },
+    {
+      "id": "CR 3.2",
+      "clause": "7.4",
+      "fr_id": "FR 3",
+      "base_number": "3.2",
+      "component_type": "common",
+      "title": "Protection from malicious code",
+      "paraphrased_description": "[Component] Detect, prevent, and report unauthorized or malicious code execution using appropriate anti-malware or allowlisting controls.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 3.3",
+      "clause": "7.5",
+      "fr_id": "FR 3",
+      "base_number": "3.3",
+      "component_type": "common",
+      "title": "Security functionality verification",
+      "paraphrased_description": "[Component] Support periodic and on-demand verification that built-in security functions are operating as intended.",
+      "security_levels": {
+        "SL1": "CR 3.3",
+        "SL2": "CR 3.3",
+        "SL3": "CR 3.3",
+        "SL4": "CR 3.3 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 3.3 RE(1)",
+          "number": 1,
+          "title": "Security functionality verification during normal operation",
+          "paraphrased_description": "Enhancement to CR 3.3 (Security functionality verification) strengthening capability for: security functionality verification during normal operation."
+        }
+      ]
+    },
+    {
+      "id": "CR 3.4",
+      "clause": "7.6",
+      "fr_id": "FR 3",
+      "base_number": "3.4",
+      "component_type": "common",
+      "title": "Software and information integrity",
+      "paraphrased_description": "[Component] Detect unauthorized modifications to software, firmware, configuration files, and critical operational data.",
+      "security_levels": {
+        "SL1": "CR 3.4",
+        "SL2": "CR 3.4 (1)",
+        "SL3": "CR 3.4 (1) (2)",
+        "SL4": "CR 3.4 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 3.4 RE(1)",
+          "number": 1,
+          "title": "Authenticity of software and information",
+          "paraphrased_description": "Enhancement to CR 3.4 (Software and information integrity) strengthening capability for: authenticity of software and information."
+        },
+        {
+          "id": "CR 3.4 RE(2)",
+          "number": 2,
+          "title": "Automated notification of integrity violations",
+          "paraphrased_description": "Enhancement to CR 3.4 (Software and information integrity) strengthening capability for: automated notification of integrity violations."
+        }
+      ]
+    },
+    {
+      "id": "CR 3.5",
+      "clause": "7.7",
+      "fr_id": "FR 3",
+      "base_number": "3.5",
+      "component_type": "common",
+      "title": "Input validation",
+      "paraphrased_description": "[Component] Validate syntax, bounds, and content of all external inputs before processing to prevent injection or corruption.",
+      "security_levels": {
+        "SL1": "CR 3.5",
+        "SL2": "CR 3.5",
+        "SL3": "CR 3.5",
+        "SL4": "CR 3.5"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 3.6",
+      "clause": "7.8",
+      "fr_id": "FR 3",
+      "base_number": "3.6",
+      "component_type": "common",
+      "title": "Deterministic output",
+      "paraphrased_description": "[Component] Ensure deterministic, safe system outputs even under fault or abnormal operating conditions.",
+      "security_levels": {
+        "SL1": "CR 3.6",
+        "SL2": "CR 3.6",
+        "SL3": "CR 3.6",
+        "SL4": "CR 3.6"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 3.7",
+      "clause": "7.9",
+      "fr_id": "FR 3",
+      "base_number": "3.7",
+      "component_type": "common",
+      "title": "Error handling",
+      "paraphrased_description": "[Component] Handle error conditions safely without leaking sensitive internal state or leaving the system in an insecure state.",
+      "security_levels": {
+        "SL1": "CR 3.7",
+        "SL2": "CR 3.7",
+        "SL3": "CR 3.7",
+        "SL4": "CR 3.7"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 3.8",
+      "clause": "7.10",
+      "fr_id": "FR 3",
+      "base_number": "3.8",
+      "component_type": "common",
+      "title": "Session integrity",
+      "paraphrased_description": "[Component] Protect active session identifiers and session state against hijacking, replay, and prediction attacks.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "CR 3.8",
+        "SL3": "CR 3.8",
+        "SL4": "CR 3.8"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 3.9",
+      "clause": "7.11",
+      "fr_id": "FR 3",
+      "base_number": "3.9",
+      "component_type": "common",
+      "title": "Protection of audit information",
+      "paraphrased_description": "[Component] Protect stored audit logs and logging tools from unauthorized modification, deletion, or tampering.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "CR 3.9",
+        "SL3": "CR 3.9",
+        "SL4": "CR 3.9 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 3.9 RE(1)",
+          "number": 1,
+          "title": "Audit records on write-once media",
+          "paraphrased_description": "Enhancement to CR 3.9 (Protection of audit information) strengthening capability for: audit records on write-once media."
+        }
+      ]
+    },
+    {
+      "id": "CR 3.10",
+      "clause": "7.12",
+      "fr_id": "FR 3",
+      "base_number": "3.10",
+      "component_type": "common",
+      "title": "Support for updates",
+      "paraphrased_description": "[Component] Support secure, authenticated verification and installation of software and firmware updates.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 3.11",
+      "clause": "7.13",
+      "fr_id": "FR 3",
+      "base_number": "3.11",
+      "component_type": "common",
+      "title": "Physical tamper resistance and detection",
+      "paraphrased_description": "[Component] Provide physical tamper-resistance or tamper-detection mechanisms to protect component internals and secrets.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 3.12",
+      "clause": "7.14",
+      "fr_id": "FR 3",
+      "base_number": "3.12",
+      "component_type": "common",
+      "title": "Provisioning product supplier roots of trust",
+      "paraphrased_description": "[Component] Provision and protect product supplier cryptographic roots of trust during manufacturing.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 3.13",
+      "clause": "7.15",
+      "fr_id": "FR 3",
+      "base_number": "3.13",
+      "component_type": "common",
+      "title": "Provisioning asset owner roots of trust",
+      "paraphrased_description": "[Component] Enable asset owners to provision, manage, and protect their own cryptographic roots of trust.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 3.14",
+      "clause": "7.16",
+      "fr_id": "FR 3",
+      "base_number": "3.14",
+      "component_type": "common",
+      "title": "Integrity of the boot process",
+      "paraphrased_description": "[Component] Cryptographically verify the integrity and authenticity of firmware and software throughout the boot chain.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 4.1",
+      "clause": "8.3",
+      "fr_id": "FR 4",
+      "base_number": "4.1",
+      "component_type": "common",
+      "title": "Information confidentiality",
+      "paraphrased_description": "[Component] Protect the confidentiality of sensitive information at rest and in transit against unauthorized disclosure.",
+      "security_levels": {
+        "SL1": "CR 4.1",
+        "SL2": "CR 4.1",
+        "SL3": "CR 4.1",
+        "SL4": "CR 4.1"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 4.2",
+      "clause": "8.4",
+      "fr_id": "FR 4",
+      "base_number": "4.2",
+      "component_type": "common",
+      "title": "Information persistence",
+      "paraphrased_description": "[Component] Clear or sanitize residual sensitive data from shared memory, buffers, and storage before reuse or release.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "CR 4.2",
+        "SL3": "CR 4.2 (1) (2)",
+        "SL4": "CR 4.2 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 4.2 RE(1)",
+          "number": 1,
+          "title": "Erase of shared memory resources",
+          "paraphrased_description": "Enhancement to CR 4.2 (Information persistence) strengthening capability for: erase of shared memory resources."
+        },
+        {
+          "id": "CR 4.2 RE(2)",
+          "number": 2,
+          "title": "Erase verification",
+          "paraphrased_description": "Enhancement to CR 4.2 (Information persistence) strengthening capability for: erase verification."
+        }
+      ]
+    },
+    {
+      "id": "CR 4.3",
+      "clause": "8.5",
+      "fr_id": "FR 4",
+      "base_number": "4.3",
+      "component_type": "common",
+      "title": "Use of cryptography",
+      "paraphrased_description": "[Component] Implement vetted, internationally recognized cryptographic algorithms, key sizes, and random number generation.",
+      "security_levels": {
+        "SL1": "CR 4.3",
+        "SL2": "CR 4.3",
+        "SL3": "CR 4.3",
+        "SL4": "CR 4.3"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 5.1",
+      "clause": "9.3",
+      "fr_id": "FR 5",
+      "base_number": "5.1",
+      "component_type": "common",
+      "title": "Network segmentation",
+      "paraphrased_description": "[Component] Logically or physically segment control system networks from non-control networks and separate zones by security level.",
+      "security_levels": {
+        "SL1": "CR 5.1",
+        "SL2": "CR 5.1",
+        "SL3": "CR 5.1",
+        "SL4": "CR 5.1"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 5.2",
+      "clause": "9.4",
+      "fr_id": "FR 5",
+      "base_number": "5.2",
+      "component_type": "common",
+      "title": "Zone boundary protection",
+      "paraphrased_description": "[Component] Monitor and control all communications crossing security zone boundaries using default-deny filtering at conduits.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 5.3",
+      "clause": "9.5",
+      "fr_id": "FR 5",
+      "base_number": "5.3",
+      "component_type": "common",
+      "title": "General-purpose person-to-person communication restrictions",
+      "paraphrased_description": "[Component] Restrict or block general-purpose person-to-person communications (such as email or chat) that could carry threats.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 5.4",
+      "clause": "9.6",
+      "fr_id": "FR 5",
+      "base_number": "5.4",
+      "component_type": "common",
+      "title": "Application partitioning",
+      "paraphrased_description": "[Component] Partition applications, data, and services according to criticality to limit fault and compromise propagation.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 6.1",
+      "clause": "10.3",
+      "fr_id": "FR 6",
+      "base_number": "6.1",
+      "component_type": "common",
+      "title": "Audit log accessibility",
+      "paraphrased_description": "[Component] Provide authorized personnel and automated tools with read-only access to audit logs for review and analysis.",
+      "security_levels": {
+        "SL1": "CR 6.1",
+        "SL2": "CR 6.1",
+        "SL3": "CR 6.1 (1)",
+        "SL4": "CR 6.1 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 6.1 RE(1)",
+          "number": 1,
+          "title": "Programmatic access to audit logs",
+          "paraphrased_description": "Enhancement to CR 6.1 (Audit log accessibility) strengthening capability for: programmatic access to audit logs."
+        }
+      ]
+    },
+    {
+      "id": "CR 6.2",
+      "clause": "10.4",
+      "fr_id": "FR 6",
+      "base_number": "6.2",
+      "component_type": "common",
+      "title": "Continuous monitoring",
+      "paraphrased_description": "[Component] Continuously monitor security mechanisms and operational activity to detect anomalous behavior and potential attacks.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "CR 6.2",
+        "SL3": "CR 6.2",
+        "SL4": "CR 6.2"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 7.1",
+      "clause": "11.3",
+      "fr_id": "FR 7",
+      "base_number": "7.1",
+      "component_type": "common",
+      "title": "Denial of service protection",
+      "paraphrased_description": "[Component] Maintain essential control functions and degrade gracefully when subjected to denial-of-service conditions.",
+      "security_levels": {
+        "SL1": "CR 7.1",
+        "SL2": "CR 7.1 (1)",
+        "SL3": "CR 7.1 (1)",
+        "SL4": "CR 7.1 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 7.1 RE(1)",
+          "number": 1,
+          "title": "Manage communication load from component",
+          "paraphrased_description": "Enhancement to CR 7.1 (Denial of service protection) strengthening capability for: manage communication load from component."
+        }
+      ]
+    },
+    {
+      "id": "CR 7.2",
+      "clause": "11.4",
+      "fr_id": "FR 7",
+      "base_number": "7.2",
+      "component_type": "common",
+      "title": "Resource management",
+      "paraphrased_description": "[Component] Limit and manage computational, memory, and network resource consumption to prevent resource exhaustion.",
+      "security_levels": {
+        "SL1": "CR 7.2",
+        "SL2": "CR 7.2",
+        "SL3": "CR 7.2",
+        "SL4": "CR 7.2"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 7.3",
+      "clause": "11.5",
+      "fr_id": "FR 7",
+      "base_number": "7.3",
+      "component_type": "common",
+      "title": "Control system backup",
+      "paraphrased_description": "[Component] Perform reliable, periodic backups of user, system, and configuration state without disrupting normal operations.",
+      "security_levels": {
+        "SL1": "CR 7.3",
+        "SL2": "CR 7.3 (1)",
+        "SL3": "CR 7.3 (1)",
+        "SL4": "CR 7.3 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 7.3 RE(1)",
+          "number": 1,
+          "title": "Backup integrity verification",
+          "paraphrased_description": "Enhancement to CR 7.3 (Control system backup) strengthening capability for: backup integrity verification."
+        }
+      ]
+    },
+    {
+      "id": "CR 7.4",
+      "clause": "11.6",
+      "fr_id": "FR 7",
+      "base_number": "7.4",
+      "component_type": "common",
+      "title": "Control system recovery and reconstitution",
+      "paraphrased_description": "[Component] Provide documented, reliable capabilities to recover and reconstitute the system to a known secure state.",
+      "security_levels": {
+        "SL1": "CR 7.4",
+        "SL2": "CR 7.4",
+        "SL3": "CR 7.4",
+        "SL4": "CR 7.4"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 7.5",
+      "clause": "11.7",
+      "fr_id": "FR 7",
+      "base_number": "7.5",
+      "component_type": "common",
+      "title": "Emergency power",
+      "paraphrased_description": "[Component] Switch smoothly to emergency power sources and maintain safe operation or shutdown during primary power loss.",
+      "security_levels": {},
+      "enhancements": []
+    },
+    {
+      "id": "CR 7.6",
+      "clause": "11.8",
+      "fr_id": "FR 7",
+      "base_number": "7.6",
+      "component_type": "common",
+      "title": "Network and security configuration settings",
+      "paraphrased_description": "[Component] Configure and enforce documented security baselines and track changes to network and security settings.",
+      "security_levels": {
+        "SL1": "CR 7.6",
+        "SL2": "CR 7.6",
+        "SL3": "CR 7.6 (1)",
+        "SL4": "CR 7.6 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "CR 7.6 RE(1)",
+          "number": 1,
+          "title": "Machine-readable reporting of current security settings",
+          "paraphrased_description": "Enhancement to CR 7.6 (Network and security configuration settings) strengthening capability for: machine-readable reporting of current security settings."
+        }
+      ]
+    },
+    {
+      "id": "CR 7.7",
+      "clause": "11.9",
+      "fr_id": "FR 7",
+      "base_number": "7.7",
+      "component_type": "common",
+      "title": "Least functionality",
+      "paraphrased_description": "[Component] Restrict system capabilities to only essential ports, protocols, services, and functions needed for operation.",
+      "security_levels": {
+        "SL1": "CR 7.7",
+        "SL2": "CR 7.7",
+        "SL3": "CR 7.7",
+        "SL4": "CR 7.7"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "CR 7.8",
+      "clause": "11.10",
+      "fr_id": "FR 7",
+      "base_number": "7.8",
+      "component_type": "common",
+      "title": "Control system component inventory",
+      "paraphrased_description": "[Component] Maintain an accurate, up-to-date inventory of all hardware, software, and network components in the control system.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "CR 7.8",
+        "SL3": "CR 7.8",
+        "SL4": "CR 7.8"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SAR 2.4",
+      "clause": "12.2",
+      "fr_id": "FR 2",
+      "base_number": "2.4",
+      "component_type": "software_application",
+      "title": "Mobile code",
+      "paraphrased_description": "[Software Application] Restrict, authenticate, and govern the execution of mobile code such as scripts, applets, or downloadable logic.",
+      "security_levels": {
+        "SL1": "SAR 2.4",
+        "SL2": "SAR 2.4 (1)",
+        "SL3": "SAR 2.4 (1)",
+        "SL4": "SAR 2.4 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SAR 2.4 RE(1)",
+          "number": 1,
+          "title": "Mobile code authenticity check",
+          "paraphrased_description": "Enhancement to SAR 2.4 (Mobile code) strengthening capability for: mobile code authenticity check."
+        }
+      ]
+    },
+    {
+      "id": "SAR 3.2",
+      "clause": "12.3",
+      "fr_id": "FR 3",
+      "base_number": "3.2",
+      "component_type": "software_application",
+      "title": "Protection from malicious code",
+      "paraphrased_description": "[Software Application] Detect, prevent, and report unauthorized or malicious code execution using appropriate anti-malware or allowlisting controls.",
+      "security_levels": {
+        "SL1": "SAR 3.2",
+        "SL2": "SAR 3.2",
+        "SL3": "SAR 3.2",
+        "SL4": "SAR 3.2"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "EDR 2.4",
+      "clause": "13.2",
+      "fr_id": "FR 2",
+      "base_number": "2.4",
+      "component_type": "embedded_device",
+      "title": "Mobile code",
+      "paraphrased_description": "[Embedded Device] Restrict, authenticate, and govern the execution of mobile code such as scripts, applets, or downloadable logic.",
+      "security_levels": {
+        "SL1": "EDR 2.4",
+        "SL2": "EDR 2.4 (1)",
+        "SL3": "EDR 2.4 (1)",
+        "SL4": "EDR 2.4 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "EDR 2.4 RE(1)",
+          "number": 1,
+          "title": "Mobile code authenticity check",
+          "paraphrased_description": "Enhancement to EDR 2.4 (Mobile code) strengthening capability for: mobile code authenticity check."
+        }
+      ]
+    },
+    {
+      "id": "EDR 2.13",
+      "clause": "13.3",
+      "fr_id": "FR 2",
+      "base_number": "2.13",
+      "component_type": "embedded_device",
+      "title": "Use of physical diagnostic and test interfaces",
+      "paraphrased_description": "[Embedded Device] Restrict and authenticate access to physical diagnostic, debugging, and test interfaces such as JTAG or UART.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "EDR 2.13",
+        "SL3": "EDR 2.13 (1)",
+        "SL4": "EDR 2.13 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "EDR 2.13 RE(1)",
+          "number": 1,
+          "title": "Active monitoring",
+          "paraphrased_description": "Enhancement to EDR 2.13 (Use of physical diagnostic and test interfaces) strengthening capability for: active monitoring."
+        }
+      ]
+    },
+    {
+      "id": "EDR 3.2",
+      "clause": "13.4",
+      "fr_id": "FR 3",
+      "base_number": "3.2",
+      "component_type": "embedded_device",
+      "title": "Protection from malicious code",
+      "paraphrased_description": "[Embedded Device] Detect, prevent, and report unauthorized or malicious code execution using appropriate anti-malware or allowlisting controls.",
+      "security_levels": {
+        "SL1": "EDR 3.2",
+        "SL2": "EDR 3.2",
+        "SL3": "EDR 3.2",
+        "SL4": "EDR 3.2"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "EDR 3.10",
+      "clause": "13.5",
+      "fr_id": "FR 3",
+      "base_number": "3.10",
+      "component_type": "embedded_device",
+      "title": "Support for updates",
+      "paraphrased_description": "[Embedded Device] Support secure, authenticated verification and installation of software and firmware updates.",
+      "security_levels": {
+        "SL1": "EDR 3.10",
+        "SL2": "EDR 3.10 (1)",
+        "SL3": "EDR 3.10 (1)",
+        "SL4": "EDR 3.10 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "EDR 3.10 RE(1)",
+          "number": 1,
+          "title": "Update authenticity and integrity",
+          "paraphrased_description": "Enhancement to EDR 3.10 (Support for updates) strengthening capability for: update authenticity and integrity."
+        }
+      ]
+    },
+    {
+      "id": "EDR 3.11",
+      "clause": "13.6",
+      "fr_id": "FR 3",
+      "base_number": "3.11",
+      "component_type": "embedded_device",
+      "title": "Physical tamper resistance and detection",
+      "paraphrased_description": "[Embedded Device] Provide physical tamper-resistance or tamper-detection mechanisms to protect component internals and secrets.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "EDR 3.11",
+        "SL3": "EDR 3.11 (1)",
+        "SL4": "EDR 3.11 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "EDR 3.11 RE(1)",
+          "number": 1,
+          "title": "Notification of a tampering attempt",
+          "paraphrased_description": "Enhancement to EDR 3.11 (Physical tamper resistance and detection) strengthening capability for: notification of a tampering attempt."
+        }
+      ]
+    },
+    {
+      "id": "EDR 3.12",
+      "clause": "13.7",
+      "fr_id": "FR 3",
+      "base_number": "3.12",
+      "component_type": "embedded_device",
+      "title": "Provisioning product supplier roots of trust",
+      "paraphrased_description": "[Embedded Device] Provision and protect product supplier cryptographic roots of trust during manufacturing.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "EDR 3.12",
+        "SL3": "EDR 3.12",
+        "SL4": "EDR 3.12"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "EDR 3.13",
+      "clause": "13.8",
+      "fr_id": "FR 3",
+      "base_number": "3.13",
+      "component_type": "embedded_device",
+      "title": "Provisioning asset owner roots of trust",
+      "paraphrased_description": "[Embedded Device] Enable asset owners to provision, manage, and protect their own cryptographic roots of trust.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "EDR 3.13",
+        "SL3": "EDR 3.13",
+        "SL4": "EDR 3.13"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "EDR 3.14",
+      "clause": "13.9",
+      "fr_id": "FR 3",
+      "base_number": "3.14",
+      "component_type": "embedded_device",
+      "title": "Integrity of the boot process",
+      "paraphrased_description": "[Embedded Device] Cryptographically verify the integrity and authenticity of firmware and software throughout the boot chain.",
+      "security_levels": {
+        "SL1": "EDR 3.14",
+        "SL2": "EDR 3.14 (1)",
+        "SL3": "EDR 3.14 (1)",
+        "SL4": "EDR 3.14 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "EDR 3.14 RE(1)",
+          "number": 1,
+          "title": "Authenticity of the boot process",
+          "paraphrased_description": "Enhancement to EDR 3.14 (Integrity of the boot process) strengthening capability for: authenticity of the boot process."
+        }
+      ]
+    },
+    {
+      "id": "HDR 2.4",
+      "clause": "14.2",
+      "fr_id": "FR 2",
+      "base_number": "2.4",
+      "component_type": "host_device",
+      "title": "Mobile code",
+      "paraphrased_description": "[Host Device] Restrict, authenticate, and govern the execution of mobile code such as scripts, applets, or downloadable logic.",
+      "security_levels": {
+        "SL1": "HDR 2.4",
+        "SL2": "HDR 2.4(1)",
+        "SL3": "HDR 2.4 (1)",
+        "SL4": "HDR 2.4 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "HDR 2.4 RE(1)",
+          "number": 1,
+          "title": "Mobile code authenticity check",
+          "paraphrased_description": "Enhancement to HDR 2.4 (Mobile code) strengthening capability for: mobile code authenticity check."
+        }
+      ]
+    },
+    {
+      "id": "HDR 2.13",
+      "clause": "14.3",
+      "fr_id": "FR 2",
+      "base_number": "2.13",
+      "component_type": "host_device",
+      "title": "Use of physical diagnostic and test interfaces",
+      "paraphrased_description": "[Host Device] Restrict and authenticate access to physical diagnostic, debugging, and test interfaces such as JTAG or UART.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "HDR 2.13",
+        "SL3": "HDR 2.13 (1)",
+        "SL4": "HDR 2.13 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "HDR 2.13 RE(1)",
+          "number": 1,
+          "title": "Active monitoring",
+          "paraphrased_description": "Enhancement to HDR 2.13 (Use of physical diagnostic and test interfaces) strengthening capability for: active monitoring."
+        }
+      ]
+    },
+    {
+      "id": "HDR 3.2",
+      "clause": "14.4",
+      "fr_id": "FR 3",
+      "base_number": "3.2",
+      "component_type": "host_device",
+      "title": "Protection from malicious code",
+      "paraphrased_description": "[Host Device] Detect, prevent, and report unauthorized or malicious code execution using appropriate anti-malware or allowlisting controls.",
+      "security_levels": {
+        "SL1": "HDR 3.2",
+        "SL2": "HDR 3.2 (1)",
+        "SL3": "HDR 3.2 (1)",
+        "SL4": "HDR 3.2 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "HDR 3.2 RE(1)",
+          "number": 1,
+          "title": "Report version of code protection",
+          "paraphrased_description": "Enhancement to HDR 3.2 (Protection from malicious code) strengthening capability for: report version of code protection."
+        }
+      ]
+    },
+    {
+      "id": "HDR 3.10",
+      "clause": "14.5",
+      "fr_id": "FR 3",
+      "base_number": "3.10",
+      "component_type": "host_device",
+      "title": "Support for updates",
+      "paraphrased_description": "[Host Device] Support secure, authenticated verification and installation of software and firmware updates.",
+      "security_levels": {
+        "SL1": "HDR 3.10",
+        "SL2": "HDR 3.10 (1)",
+        "SL3": "HDR 3.10 (1)",
+        "SL4": "HDR 3.10 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "HDR 3.10 RE(1)",
+          "number": 1,
+          "title": "Update authenticity and integrity",
+          "paraphrased_description": "Enhancement to HDR 3.10 (Support for updates) strengthening capability for: update authenticity and integrity."
+        }
+      ]
+    },
+    {
+      "id": "HDR 3.11",
+      "clause": "14.6",
+      "fr_id": "FR 3",
+      "base_number": "3.11",
+      "component_type": "host_device",
+      "title": "Physical tamper resistance and detection",
+      "paraphrased_description": "[Host Device] Provide physical tamper-resistance or tamper-detection mechanisms to protect component internals and secrets.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "HDR 3.11",
+        "SL3": "HDR 3.11 (1)",
+        "SL4": "HDR 3.11 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "HDR 3.11 RE(1)",
+          "number": 1,
+          "title": "Notification of a tampering attempt",
+          "paraphrased_description": "Enhancement to HDR 3.11 (Physical tamper resistance and detection) strengthening capability for: notification of a tampering attempt."
+        }
+      ]
+    },
+    {
+      "id": "HDR 3.12",
+      "clause": "14.7",
+      "fr_id": "FR 3",
+      "base_number": "3.12",
+      "component_type": "host_device",
+      "title": "Provisioning product supplier roots of trust",
+      "paraphrased_description": "[Host Device] Provision and protect product supplier cryptographic roots of trust during manufacturing.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "HDR 3.12",
+        "SL3": "HDR 3.12",
+        "SL4": "HDR 3.12"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "HDR 3.13",
+      "clause": "14.8",
+      "fr_id": "FR 3",
+      "base_number": "3.13",
+      "component_type": "host_device",
+      "title": "Provisioning asset owner roots of trust",
+      "paraphrased_description": "[Host Device] Enable asset owners to provision, manage, and protect their own cryptographic roots of trust.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "HDR 3.13",
+        "SL3": "HDR 3.13",
+        "SL4": "HDR 3.13"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "HDR 3.14",
+      "clause": "14.9",
+      "fr_id": "FR 3",
+      "base_number": "3.14",
+      "component_type": "host_device",
+      "title": "Integrity of the boot process",
+      "paraphrased_description": "[Host Device] Cryptographically verify the integrity and authenticity of firmware and software throughout the boot chain.",
+      "security_levels": {
+        "SL1": "HDR 3.14",
+        "SL2": "HDR 3.14 (1)",
+        "SL3": "HDR 3.14 (1)",
+        "SL4": "HDR 3.14 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "HDR 3.14 RE(1)",
+          "number": 1,
+          "title": "Authenticity of the boot process",
+          "paraphrased_description": "Enhancement to HDR 3.14 (Integrity of the boot process) strengthening capability for: authenticity of the boot process."
+        }
+      ]
+    },
+    {
+      "id": "NDR 1.6",
+      "clause": "15.2",
+      "fr_id": "FR 1",
+      "base_number": "1.6",
+      "component_type": "network_device",
+      "title": "Wireless access management",
+      "paraphrased_description": "[Network Device] Identify and authenticate all users and devices connecting over wireless links before permitting network or component access.",
+      "security_levels": {
+        "SL1": "NDR 1.6",
+        "SL2": "NDR 1.6 (1)",
+        "SL3": "NDR 1.6 (1)",
+        "SL4": "NDR 1.6 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "NDR 1.6 RE(1)",
+          "number": 1,
+          "title": "Unique identification and authentication",
+          "paraphrased_description": "Enhancement to NDR 1.6 (Wireless access management) strengthening capability for: unique identification and authentication."
+        }
+      ]
+    },
+    {
+      "id": "NDR 1.13",
+      "clause": "15.3",
+      "fr_id": "FR 1",
+      "base_number": "1.13",
+      "component_type": "network_device",
+      "title": "Access via untrusted networks",
+      "paraphrased_description": "[Network Device] Monitor, authorize, and tightly control all access paths originating from untrusted or external networks.",
+      "security_levels": {
+        "SL1": "NDR 1.13",
+        "SL2": "NDR 1.13",
+        "SL3": "NDR 1.13 (1)",
+        "SL4": "NDR 1.13 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "NDR 1.13 RE(1)",
+          "number": 1,
+          "title": "Explicit access request approval",
+          "paraphrased_description": "Enhancement to NDR 1.13 (Access via untrusted networks) strengthening capability for: explicit access request approval."
+        }
+      ]
+    },
+    {
+      "id": "NDR 2.4",
+      "clause": "15.4",
+      "fr_id": "FR 2",
+      "base_number": "2.4",
+      "component_type": "network_device",
+      "title": "Mobile code",
+      "paraphrased_description": "[Network Device] Restrict, authenticate, and govern the execution of mobile code such as scripts, applets, or downloadable logic.",
+      "security_levels": {
+        "SL1": "NDR 2.4",
+        "SL2": "NDR 2.4 (1)",
+        "SL3": "NDR 2.4 (1)",
+        "SL4": "NDR 2.4 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "NDR 2.4 RE(1)",
+          "number": 1,
+          "title": "Mobile code authenticity check",
+          "paraphrased_description": "Enhancement to NDR 2.4 (Mobile code) strengthening capability for: mobile code authenticity check."
+        }
+      ]
+    },
+    {
+      "id": "NDR 2.13",
+      "clause": "15.5",
+      "fr_id": "FR 2",
+      "base_number": "2.13",
+      "component_type": "network_device",
+      "title": "Use of physical diagnostic and test interfaces",
+      "paraphrased_description": "[Network Device] Restrict and authenticate access to physical diagnostic, debugging, and test interfaces such as JTAG or UART.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "NDR 2.13",
+        "SL3": "NDR 2.13 (1)",
+        "SL4": "NDR 2.13 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "NDR 2.13 RE(1)",
+          "number": 1,
+          "title": "Active monitoring",
+          "paraphrased_description": "Enhancement to NDR 2.13 (Use of physical diagnostic and test interfaces) strengthening capability for: active monitoring."
+        }
+      ]
+    },
+    {
+      "id": "NDR 3.2",
+      "clause": "15.6",
+      "fr_id": "FR 3",
+      "base_number": "3.2",
+      "component_type": "network_device",
+      "title": "Protection from malicious code",
+      "paraphrased_description": "[Network Device] Detect, prevent, and report unauthorized or malicious code execution using appropriate anti-malware or allowlisting controls.",
+      "security_levels": {
+        "SL1": "NDR 3.2",
+        "SL2": "NDR 3.2",
+        "SL3": "NDR 3.2",
+        "SL4": "NDR 3.2"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "NDR 3.10",
+      "clause": "15.7",
+      "fr_id": "FR 3",
+      "base_number": "3.10",
+      "component_type": "network_device",
+      "title": "Support for updates",
+      "paraphrased_description": "[Network Device] Support secure, authenticated verification and installation of software and firmware updates.",
+      "security_levels": {
+        "SL1": "NDR 3.10",
+        "SL2": "NDR 3.10 (1)",
+        "SL3": "NDR 3.10 (1)",
+        "SL4": "NDR 3.10 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "NDR 3.10 RE(1)",
+          "number": 1,
+          "title": "Update authenticity and integrity",
+          "paraphrased_description": "Enhancement to NDR 3.10 (Support for updates) strengthening capability for: update authenticity and integrity."
+        }
+      ]
+    },
+    {
+      "id": "NDR 3.11",
+      "clause": "15.8",
+      "fr_id": "FR 3",
+      "base_number": "3.11",
+      "component_type": "network_device",
+      "title": "Physical tamper resistance and detection",
+      "paraphrased_description": "[Network Device] Provide physical tamper-resistance or tamper-detection mechanisms to protect component internals and secrets.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "NDR 3.11",
+        "SL3": "NDR 3.11 (1)",
+        "SL4": "NDR 3.11 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "NDR 3.11 RE(1)",
+          "number": 1,
+          "title": "Notification of a tampering attempt",
+          "paraphrased_description": "Enhancement to NDR 3.11 (Physical tamper resistance and detection) strengthening capability for: notification of a tampering attempt."
+        }
+      ]
+    },
+    {
+      "id": "NDR 3.12",
+      "clause": "15.9",
+      "fr_id": "FR 3",
+      "base_number": "3.12",
+      "component_type": "network_device",
+      "title": "Provisioning product supplier roots of trust",
+      "paraphrased_description": "[Network Device] Provision and protect product supplier cryptographic roots of trust during manufacturing.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "NDR 3.12",
+        "SL3": "NDR 3.12",
+        "SL4": "NDR 3.12"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "NDR 3.13",
+      "clause": "15.10",
+      "fr_id": "FR 3",
+      "base_number": "3.13",
+      "component_type": "network_device",
+      "title": "Provisioning asset owner roots of trust",
+      "paraphrased_description": "[Network Device] Enable asset owners to provision, manage, and protect their own cryptographic roots of trust.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "NDR 3.13",
+        "SL3": "NDR 3.13",
+        "SL4": "NDR 3.13"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "NDR 3.14",
+      "clause": "15.11",
+      "fr_id": "FR 3",
+      "base_number": "3.14",
+      "component_type": "network_device",
+      "title": "Integrity of the boot process",
+      "paraphrased_description": "[Network Device] Cryptographically verify the integrity and authenticity of firmware and software throughout the boot chain.",
+      "security_levels": {
+        "SL1": "NDR 3.14",
+        "SL2": "NDR 3.14 (1)",
+        "SL3": "NDR 3.14 (1)",
+        "SL4": "NDR 3.14 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "NDR 3.14 RE(1)",
+          "number": 1,
+          "title": "Authenticity of the boot process",
+          "paraphrased_description": "Enhancement to NDR 3.14 (Integrity of the boot process) strengthening capability for: authenticity of the boot process."
+        }
+      ]
+    },
+    {
+      "id": "NDR 5.2",
+      "clause": "15.12",
+      "fr_id": "FR 5",
+      "base_number": "5.2",
+      "component_type": "network_device",
+      "title": "Zone boundary protection",
+      "paraphrased_description": "[Network Device] Monitor and control all communications crossing security zone boundaries using default-deny filtering at conduits.",
+      "security_levels": {
+        "SL1": "NDR 5.2",
+        "SL2": "NDR 5.2 (1)",
+        "SL3": "NDR 5.2 (1) (2) (3)",
+        "SL4": "NDR 5.2 (1) (2) (3)"
+      },
+      "enhancements": [
+        {
+          "id": "NDR 5.2 RE(1)",
+          "number": 1,
+          "title": "Deny all, permit by exception",
+          "paraphrased_description": "Enhancement to NDR 5.2 (Zone boundary protection) strengthening capability for: deny all, permit by exception."
+        },
+        {
+          "id": "NDR 5.2 RE(2)",
+          "number": 2,
+          "title": "Island mode",
+          "paraphrased_description": "Enhancement to NDR 5.2 (Zone boundary protection) strengthening capability for: island mode."
+        },
+        {
+          "id": "NDR 5.2 RE(3)",
+          "number": 3,
+          "title": "Fail close",
+          "paraphrased_description": "Enhancement to NDR 5.2 (Zone boundary protection) strengthening capability for: fail close."
+        }
+      ]
+    },
+    {
+      "id": "NDR 5.3",
+      "clause": "15.13",
+      "fr_id": "FR 5",
+      "base_number": "5.3",
+      "component_type": "network_device",
+      "title": "General purpose, person-to-person communication restrictions",
+      "paraphrased_description": "[Network Device] Restrict or block general-purpose person-to-person communications (such as email or chat) that could carry threats.",
+      "security_levels": {
+        "SL1": "NDR 5.3",
+        "SL2": "NDR 5.3",
+        "SL3": "NDR 5.3",
+        "SL4": "NDR 5.3"
+      },
+      "enhancements": []
+    }
+  ]
+}

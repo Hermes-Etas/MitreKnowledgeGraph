@@ -1,0 +1,19 @@
+[project]
+name = "mitre-knowledge-graph"
+version = "0.2.0"
+description = "Unified MITRE ATT&CK, D3FEND, EMB3D, OWASP ASVS, STRIDE-LM, and IEC 62443 knowledge graph"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7",
+    "pypdf>=5.0",
+    "pyyaml>=6.0",
+    "requests>=2.32",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

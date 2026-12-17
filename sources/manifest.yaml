@@ -65,6 +65,18 @@ primary_sources:
       mapping_v5be_cwe: "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0_release/5.0/mappings/v5.0.be_cwe_mapping.json"
     notes: "345 requirements across 17 chapters (L1-L3). Inline CWE/NIST columns were removed in v5.0 in favor of OpenCRE; legacy v5.0.be_cwe_mapping.json + mapping_v5.0.be_to_v5.0.0.yml provide an additional direct CWE bridge."
 
+  - id: owasp-asvs-4
+    name: "OWASP ASVS 4.0.3"
+    role: primary_appsec_standard
+    repository: "https://github.com/OWASP/ASVS"
+    pinned_version: "4.0.3"
+    release_date: "2021-10-28"
+    format: "Flat JSON / JSON / CSV"
+    license: "CC-BY-SA-4.0"
+    artifacts:
+      flat_json: "https://raw.githubusercontent.com/OWASP/ASVS/master/4.0/docs_en/OWASP%20Application%20Security%20Verification%20Standard%204.0.3-en.flat.json"
+    notes: "286 requirements across 14 chapters with inline CWE and NIST 800-63B mappings; linked to v5.0.0 via mapping_v4.0.3_to_v5.0.0.yml."
+
   - id: iec-62443-3-3
     name: "IEC 62443-3-3:2019 (System Security Requirements and Security Levels)"
     role: primary_compliance_standard

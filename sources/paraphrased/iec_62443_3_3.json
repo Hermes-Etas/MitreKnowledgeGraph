@@ -1,0 +1,1193 @@
+{
+  "standard_id": "IEC-62443-3-3",
+  "standard_name": "IEC 62443-3-3:2019 \u2014 System security requirements and security levels",
+  "edition": "2019",
+  "paraphrase_notice": "Official requirement identifiers, titles, and SL capability mappings are retained; all requirement descriptions are freshly paraphrased and contain no verbatim copyrighted IEC text.",
+  "foundational_requirements": [
+    {
+      "id": "FR 1",
+      "clause": "5",
+      "title": "Identification and authentication control",
+      "paraphrased_description": "Controls ensuring that all human users, software processes, and devices are uniquely identified and authenticated before accessing control system resources."
+    },
+    {
+      "id": "FR 2",
+      "clause": "6",
+      "title": "Use control",
+      "paraphrased_description": "Controls enforcing least-privilege authorization, session management, mobile code restrictions, and auditable event logging for authenticated entities."
+    },
+    {
+      "id": "FR 3",
+      "clause": "7",
+      "title": "System integrity",
+      "paraphrased_description": "Controls safeguarding the integrity of control system communications, software, firmware, inputs, sessions, and audit records against unauthorized modification."
+    },
+    {
+      "id": "FR 4",
+      "clause": "8",
+      "title": "Data confidentiality",
+      "paraphrased_description": "Controls protecting the confidentiality of sensitive operational and security data at rest, in transit, and upon disposal through sound cryptography."
+    },
+    {
+      "id": "FR 5",
+      "clause": "9",
+      "title": "Restricted data flow",
+      "paraphrased_description": "Controls segmenting control system networks into security zones and enforcing strict boundary filtering across conduits to restrict data flow."
+    },
+    {
+      "id": "FR 6",
+      "clause": "10",
+      "title": "Timely response to events",
+      "paraphrased_description": "Controls providing continuous security monitoring and timely access to audit logs so anomalous events can be detected and investigated promptly."
+    },
+    {
+      "id": "FR 7",
+      "clause": "11",
+      "title": "Resource availability",
+      "paraphrased_description": "Controls preserving the availability and resilience of control system resources against denial of service, resource exhaustion, misconfiguration, and failure."
+    }
+  ],
+  "requirements": [
+    {
+      "id": "SR 1.1",
+      "clause": "5.3",
+      "fr_id": "FR 1",
+      "base_number": "1.1",
+      "component_type": "system",
+      "title": "Human user identification and authentication",
+      "paraphrased_description": "[System] Verify the identity of human operators across every interactive interface to support least privilege and separation of duties.",
+      "security_levels": {
+        "SL1": "SR 1.1",
+        "SL2": "SR 1.1 (1)",
+        "SL3": "SR 1.1 (1) (2)",
+        "SL4": "SR 1.1 (1) (2) (3)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 1.1 RE(1)",
+          "number": 1,
+          "title": "Unique identification and authentication",
+          "paraphrased_description": "Enhancement to SR 1.1 (Human user identification and authentication) strengthening capability for: unique identification and authentication."
+        },
+        {
+          "id": "SR 1.1 RE(2)",
+          "number": 2,
+          "title": "Multifactor authentication for untrusted networks",
+          "paraphrased_description": "Enhancement to SR 1.1 (Human user identification and authentication) strengthening capability for: multifactor authentication for untrusted networks."
+        },
+        {
+          "id": "SR 1.1 RE(3)",
+          "number": 3,
+          "title": "Multifactor authentication for all networks",
+          "paraphrased_description": "Enhancement to SR 1.1 (Human user identification and authentication) strengthening capability for: multifactor authentication for all networks."
+        }
+      ]
+    },
+    {
+      "id": "SR 1.2",
+      "clause": "5.4",
+      "fr_id": "FR 1",
+      "base_number": "1.2",
+      "component_type": "system",
+      "title": "Software process and device identification and authentication",
+      "paraphrased_description": "[System] Identify and authenticate software processes and devices across all system interfaces prior to granting operational access.",
+      "security_levels": {
+        "SL1": "Not Selected",
+        "SL2": "SR 1.2",
+        "SL3": "SR 1.2 (1)",
+        "SL4": "SR 1.2 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 1.2 RE(1)",
+          "number": 1,
+          "title": "Unique identification and authentication",
+          "paraphrased_description": "Enhancement to SR 1.2 (Software process and device identification and authentication) strengthening capability for: unique identification and authentication."
+        }
+      ]
+    },
+    {
+      "id": "SR 1.3",
+      "clause": "5.5",
+      "fr_id": "FR 1",
+      "base_number": "1.3",
+      "component_type": "system",
+      "title": "Account management",
+      "paraphrased_description": "[System] Support lifecycle administration of user, device, and service accounts including creation, modification, activation, and revocation.",
+      "security_levels": {
+        "SL1": "SR 1.3",
+        "SL2": "SR 1.3",
+        "SL3": "SR 1.3 (1)",
+        "SL4": "SR 1.3 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 1.3 RE(1)",
+          "number": 1,
+          "title": "Unified account management",
+          "paraphrased_description": "Enhancement to SR 1.3 (Account management) strengthening capability for: unified account management."
+        }
+      ]
+    },
+    {
+      "id": "SR 1.4",
+      "clause": "5.6",
+      "fr_id": "FR 1",
+      "base_number": "1.4",
+      "component_type": "system",
+      "title": "Identifier management",
+      "paraphrased_description": "[System] Manage unique identifiers for users, groups, roles, and interfaces so identities remain unambiguous and traceable.",
+      "security_levels": {
+        "SL1": "SR 1.4",
+        "SL2": "SR 1.4",
+        "SL3": "SR 1.4",
+        "SL4": "SR 1.4"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 1.5",
+      "clause": "5.7",
+      "fr_id": "FR 1",
+      "base_number": "1.5",
+      "component_type": "system",
+      "title": "Authenticator management",
+      "paraphrased_description": "[System] Protect authenticators throughout their lifecycle, including secure initialization, storage, rotation, and replacement of defaults.",
+      "security_levels": {
+        "SL1": "SR 1.5",
+        "SL2": "SR 1.5",
+        "SL3": "SR 1.5 (1)",
+        "SL4": "SR 1.5 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 1.5 RE(1)",
+          "number": 1,
+          "title": "Hardware security for software process identity credentials",
+          "paraphrased_description": "Enhancement to SR 1.5 (Authenticator management) strengthening capability for: hardware security for software process identity credentials."
+        }
+      ]
+    },
+    {
+      "id": "SR 1.6",
+      "clause": "5.8",
+      "fr_id": "FR 1",
+      "base_number": "1.6",
+      "component_type": "system",
+      "title": "Wireless access management",
+      "paraphrased_description": "[System] Identify and authenticate all users and devices connecting over wireless links before permitting network or component access.",
+      "security_levels": {
+        "SL1": "SR 1.6",
+        "SL2": "SR 1.6 (1)",
+        "SL3": "SR 1.6 (1)",
+        "SL4": "SR 1.6 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 1.6 RE(1)",
+          "number": 1,
+          "title": "Unique identification and authentication",
+          "paraphrased_description": "Enhancement to SR 1.6 (Wireless access management) strengthening capability for: unique identification and authentication."
+        }
+      ]
+    },
+    {
+      "id": "SR 1.7",
+      "clause": "5.9",
+      "fr_id": "FR 1",
+      "base_number": "1.7",
+      "component_type": "system",
+      "title": "Strength of password-based authentication",
+      "paraphrased_description": "[System] Enforce configurable password strength rules covering length, complexity, and resistance to guessing for password-based logins.",
+      "security_levels": {
+        "SL1": "SR 1.7",
+        "SL2": "SR 1.7",
+        "SL3": "SR 1.7 (1)",
+        "SL4": "SR 1.7 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 1.7 RE(1)",
+          "number": 1,
+          "title": "Password generation and lifetime restrictions for human users",
+          "paraphrased_description": "Enhancement to SR 1.7 (Strength of password-based authentication) strengthening capability for: password generation and lifetime restrictions for human users."
+        },
+        {
+          "id": "SR 1.7 RE(2)",
+          "number": 2,
+          "title": "Password lifetime restrictions for all users",
+          "paraphrased_description": "Enhancement to SR 1.7 (Strength of password-based authentication) strengthening capability for: password lifetime restrictions for all users."
+        }
+      ]
+    },
+    {
+      "id": "SR 1.8",
+      "clause": "5.10",
+      "fr_id": "FR 1",
+      "base_number": "1.8",
+      "component_type": "system",
+      "title": "Public key infrastructure (PKI) certificates",
+      "paraphrased_description": "[System] Operate and validate public key infrastructure (PKI) certificates according to established certificate management practices.",
+      "security_levels": {
+        "SL1": "Not Selected",
+        "SL2": "SR 1.8",
+        "SL3": "SR 1.8",
+        "SL4": "SR 1.8"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 1.9",
+      "clause": "5.11",
+      "fr_id": "FR 1",
+      "base_number": "1.9",
+      "component_type": "system",
+      "title": "Strength of public key authentication",
+      "paraphrased_description": "[System] Validate public key certificates, revocation status, and private key binding when using asymmetric authentication.",
+      "security_levels": {
+        "SL1": "Not Selected",
+        "SL2": "SR 1.9",
+        "SL3": "SR 1.9 (1)",
+        "SL4": "SR 1.9 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 1.9 RE(1)",
+          "number": 1,
+          "title": "Hardware security for public key authentication",
+          "paraphrased_description": "Enhancement to SR 1.9 (Strength of public key authentication) strengthening capability for: hardware security for public key authentication."
+        }
+      ]
+    },
+    {
+      "id": "SR 1.10",
+      "clause": "5.12",
+      "fr_id": "FR 1",
+      "base_number": "1.10",
+      "component_type": "system",
+      "title": "Authenticator feedback",
+      "paraphrased_description": "[System] Mask or obscure authentication secrets during entry so credentials are not exposed to onlookers or logs.",
+      "security_levels": {
+        "SL1": "SR 1.10",
+        "SL2": "SR 1.10",
+        "SL3": "SR 1.10",
+        "SL4": "SR 1.10"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 1.11",
+      "clause": "5.13",
+      "fr_id": "FR 1",
+      "base_number": "1.11",
+      "component_type": "system",
+      "title": "Unsuccessful login attempts",
+      "paraphrased_description": "[System] Limit consecutive failed login attempts via throttling or temporary lockout while preserving safe operational availability.",
+      "security_levels": {
+        "SL1": "SR 1.11",
+        "SL2": "SR 1.11",
+        "SL3": "SR 1.11",
+        "SL4": "SR 1.11"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 1.12",
+      "clause": "5.14",
+      "fr_id": "FR 1",
+      "base_number": "1.12",
+      "component_type": "system",
+      "title": "System use notification",
+      "paraphrased_description": "[System] Present a configurable security and authorized-use banner before granting interactive access.",
+      "security_levels": {
+        "SL1": "SR 1.12",
+        "SL2": "SR 1.12",
+        "SL3": "SR 1.12",
+        "SL4": "SR 1.12"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 1.13",
+      "clause": "5.15",
+      "fr_id": "FR 1",
+      "base_number": "1.13",
+      "component_type": "system",
+      "title": "Access via untrusted networks",
+      "paraphrased_description": "[System] Monitor, authorize, and tightly control all access paths originating from untrusted or external networks.",
+      "security_levels": {
+        "SL1": "SR 1.13",
+        "SL2": "SR 1.13 (1)",
+        "SL3": "SR 1.13 (1)",
+        "SL4": "SR 1.13 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 1.13 RE(1)",
+          "number": 1,
+          "title": "Explicit access request approval",
+          "paraphrased_description": "Enhancement to SR 1.13 (Access via untrusted networks) strengthening capability for: explicit access request approval."
+        }
+      ]
+    },
+    {
+      "id": "SR 2.1",
+      "clause": "6.3",
+      "fr_id": "FR 2",
+      "base_number": "2.1",
+      "component_type": "system",
+      "title": "Authorization enforcement",
+      "paraphrased_description": "[System] Enforce role- or attribute-based authorization checks on all interfaces so entities can perform only permitted actions.",
+      "security_levels": {
+        "SL1": "SR 2.1",
+        "SL2": "SR 2.1 (1) (2)",
+        "SL3": "SR 2.1 (1) (2) (3)",
+        "SL4": "SR 2.1 (1) (2) (3) (4)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 2.1 RE(1)",
+          "number": 1,
+          "title": "Authorization enforcement for all users",
+          "paraphrased_description": "Enhancement to SR 2.1 (Authorization enforcement) strengthening capability for: authorization enforcement for all users."
+        },
+        {
+          "id": "SR 2.1 RE(2)",
+          "number": 2,
+          "title": "Permission mapping to roles",
+          "paraphrased_description": "Enhancement to SR 2.1 (Authorization enforcement) strengthening capability for: permission mapping to roles."
+        },
+        {
+          "id": "SR 2.1 RE(3)",
+          "number": 3,
+          "title": "Supervisor override",
+          "paraphrased_description": "Enhancement to SR 2.1 (Authorization enforcement) strengthening capability for: supervisor override."
+        },
+        {
+          "id": "SR 2.1 RE(4)",
+          "number": 4,
+          "title": "Dual approval",
+          "paraphrased_description": "Enhancement to SR 2.1 (Authorization enforcement) strengthening capability for: dual approval."
+        }
+      ]
+    },
+    {
+      "id": "SR 2.2",
+      "clause": "6.4",
+      "fr_id": "FR 2",
+      "base_number": "2.2",
+      "component_type": "system",
+      "title": "Wireless use control",
+      "paraphrased_description": "[System] Authorize, monitor, and restrict operational usage of wireless communication interfaces.",
+      "security_levels": {
+        "SL1": "SR 2.2",
+        "SL2": "SR 2.2",
+        "SL3": "SR 2.2 (1)",
+        "SL4": "SR 2.2 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 2.2 RE(1)",
+          "number": 1,
+          "title": "Identify and report unauthorized wireless devices",
+          "paraphrased_description": "Enhancement to SR 2.2 (Wireless use control) strengthening capability for: identify and report unauthorized wireless devices."
+        }
+      ]
+    },
+    {
+      "id": "SR 2.3",
+      "clause": "6.5",
+      "fr_id": "FR 2",
+      "base_number": "2.3",
+      "component_type": "system",
+      "title": "Use control for portable and mobile devices",
+      "paraphrased_description": "[System] Control and restrict the connection and operational use of portable and mobile devices.",
+      "security_levels": {
+        "SL1": "SR 2.3",
+        "SL2": "SR 2.3",
+        "SL3": "SR 2.3 (1)",
+        "SL4": "SR 2.3 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 2.3 RE(1)",
+          "number": 1,
+          "title": "Enforcement of security status of portable and mobile devices",
+          "paraphrased_description": "Enhancement to SR 2.3 (Use control for portable and mobile devices) strengthening capability for: enforcement of security status of portable and mobile devices."
+        }
+      ]
+    },
+    {
+      "id": "SR 2.4",
+      "clause": "6.6",
+      "fr_id": "FR 2",
+      "base_number": "2.4",
+      "component_type": "system",
+      "title": "Mobile code",
+      "paraphrased_description": "[System] Restrict, authenticate, and govern the execution of mobile code such as scripts, applets, or downloadable logic.",
+      "security_levels": {
+        "SL1": "SR 2.4",
+        "SL2": "SR 2.4",
+        "SL3": "SR 2.4 (1)",
+        "SL4": "SR 2.4 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 2.4 RE(1)",
+          "number": 1,
+          "title": "Mobile code integrity check",
+          "paraphrased_description": "Enhancement to SR 2.4 (Mobile code) strengthening capability for: mobile code integrity check."
+        }
+      ]
+    },
+    {
+      "id": "SR 2.5",
+      "clause": "6.7",
+      "fr_id": "FR 2",
+      "base_number": "2.5",
+      "component_type": "system",
+      "title": "Session lock",
+      "paraphrased_description": "[System] Automatically lock interactive user sessions after a configurable period of inactivity or upon manual request.",
+      "security_levels": {
+        "SL1": "SR 2.5",
+        "SL2": "SR 2.5",
+        "SL3": "SR 2.5",
+        "SL4": "SR 2.5"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 2.6",
+      "clause": "6.8",
+      "fr_id": "FR 2",
+      "base_number": "2.6",
+      "component_type": "system",
+      "title": "Remote session termination",
+      "paraphrased_description": "[System] Automatically terminate idle remote sessions after a defined timeout period or when explicitly ended.",
+      "security_levels": {
+        "SL1": "Not Selected",
+        "SL2": "SR 2.6",
+        "SL3": "SR 2.6",
+        "SL4": "SR 2.6"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 2.7",
+      "clause": "6.9",
+      "fr_id": "FR 2",
+      "base_number": "2.7",
+      "component_type": "system",
+      "title": "Concurrent session control",
+      "paraphrased_description": "[System] Enforce configurable limits on the number of simultaneous active sessions per user or interface.",
+      "security_levels": {
+        "SL1": "Not Selected",
+        "SL2": "Not Selected",
+        "SL3": "SR 2.7",
+        "SL4": "SR 2.7"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 2.8",
+      "clause": "6.10",
+      "fr_id": "FR 2",
+      "base_number": "2.8",
+      "component_type": "system",
+      "title": "Auditable events",
+      "paraphrased_description": "[System] Generate structured security audit records for authentication, access control, configuration, and security-relevant events.",
+      "security_levels": {
+        "SL1": "SR 2.8",
+        "SL2": "SR 2.8",
+        "SL3": "SR 2.8 (1)",
+        "SL4": "SR 2.8 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 2.8 RE(1)",
+          "number": 1,
+          "title": "Centrally managed, system-wide audit trail",
+          "paraphrased_description": "Enhancement to SR 2.8 (Auditable events) strengthening capability for: centrally managed, system-wide audit trail."
+        }
+      ]
+    },
+    {
+      "id": "SR 2.9",
+      "clause": "6.11",
+      "fr_id": "FR 2",
+      "base_number": "2.9",
+      "component_type": "system",
+      "title": "Audit storage capacity",
+      "paraphrased_description": "[System] Allocate sufficient audit log storage capacity and warn operators before storage thresholds are exhausted.",
+      "security_levels": {
+        "SL1": "SR 2.9",
+        "SL2": "SR 2.9",
+        "SL3": "SR 2.9 (1)",
+        "SL4": "SR 2.9 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 2.9 RE(1)",
+          "number": 1,
+          "title": "Warn when audit record storage capacity threshold reached",
+          "paraphrased_description": "Enhancement to SR 2.9 (Audit storage capacity) strengthening capability for: warn when audit record storage capacity threshold reached."
+        }
+      ]
+    },
+    {
+      "id": "SR 2.10",
+      "clause": "6.12",
+      "fr_id": "FR 2",
+      "base_number": "2.10",
+      "component_type": "system",
+      "title": "Response to audit processing failures",
+      "paraphrased_description": "[System] Alert operators and handle audit logging failures gracefully without silently losing visibility or compromising safety.",
+      "security_levels": {
+        "SL1": "SR 2.10",
+        "SL2": "SR 2.10",
+        "SL3": "SR 2.10",
+        "SL4": "SR 2.10"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 2.11",
+      "clause": "6.13",
+      "fr_id": "FR 2",
+      "base_number": "2.11",
+      "component_type": "system",
+      "title": "Timestamps",
+      "paraphrased_description": "[System] Attach accurate, synchronized timestamps to all generated security audit records.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "SR 2.11",
+        "SL3": "SR 2.11 (1)",
+        "SL4": "SR 2.11 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 2.11 RE(1)",
+          "number": 1,
+          "title": "Internal time synchronization",
+          "paraphrased_description": "Enhancement to SR 2.11 (Timestamps) strengthening capability for: internal time synchronization."
+        },
+        {
+          "id": "SR 2.11 RE(2)",
+          "number": 2,
+          "title": "Protection of time source integrity",
+          "paraphrased_description": "Enhancement to SR 2.11 (Timestamps) strengthening capability for: protection of time source integrity."
+        }
+      ]
+    },
+    {
+      "id": "SR 2.12",
+      "clause": "6.14",
+      "fr_id": "FR 2",
+      "base_number": "2.12",
+      "component_type": "system",
+      "title": "Non-repudiation",
+      "paraphrased_description": "[System] Provide tamper-evident proof that specific actions or transactions were performed by a particular entity.",
+      "security_levels": {
+        "SL1": "Not Selected",
+        "SL2": "Not Selected",
+        "SL3": "SR 2.12",
+        "SL4": "SR 2.12 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 2.12 RE(1)",
+          "number": 1,
+          "title": "Non-repudiation for all users",
+          "paraphrased_description": "Enhancement to SR 2.12 (Non-repudiation) strengthening capability for: non-repudiation for all users."
+        }
+      ]
+    },
+    {
+      "id": "SR 3.1",
+      "clause": "7.3",
+      "fr_id": "FR 3",
+      "base_number": "3.1",
+      "component_type": "system",
+      "title": "Communication integrity",
+      "paraphrased_description": "[System] Protect the integrity of transmitted information against unauthorized alteration or injection across communication channels.",
+      "security_levels": {
+        "SL1": "SR 3.1",
+        "SL2": "SR 3.1",
+        "SL3": "SR 3.1 (1)",
+        "SL4": "SR 3.1 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 3.1 RE(1)",
+          "number": 1,
+          "title": "Cryptographic integrity protection",
+          "paraphrased_description": "Enhancement to SR 3.1 (Communication integrity) strengthening capability for: cryptographic integrity protection."
+        }
+      ]
+    },
+    {
+      "id": "SR 3.2",
+      "clause": "7.4",
+      "fr_id": "FR 3",
+      "base_number": "3.2",
+      "component_type": "system",
+      "title": "Malicious code protection",
+      "paraphrased_description": "[System] Detect, prevent, and report unauthorized or malicious code execution using appropriate anti-malware or allowlisting controls.",
+      "security_levels": {
+        "SL1": "SR 3.2",
+        "SL2": "SR 3.2 (1)",
+        "SL3": "SR 3.2 (1) (2)",
+        "SL4": "SR 3.2 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 3.2 RE(1)",
+          "number": 1,
+          "title": "Malicious code protection on entry and exit points",
+          "paraphrased_description": "Enhancement to SR 3.2 (Malicious code protection) strengthening capability for: malicious code protection on entry and exit points."
+        },
+        {
+          "id": "SR 3.2 RE(2)",
+          "number": 2,
+          "title": "Central management and reporting for malicious code",
+          "paraphrased_description": "Enhancement to SR 3.2 (Malicious code protection) strengthening capability for: central management and reporting for malicious code."
+        }
+      ]
+    },
+    {
+      "id": "SR 3.3",
+      "clause": "7.5",
+      "fr_id": "FR 3",
+      "base_number": "3.3",
+      "component_type": "system",
+      "title": "Security functionality verification",
+      "paraphrased_description": "[System] Support periodic and on-demand verification that built-in security functions are operating as intended.",
+      "security_levels": {
+        "SL1": "SR 3.3",
+        "SL2": "SR 3.3",
+        "SL3": "SR 3.3 (1)",
+        "SL4": "SR 3.3 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 3.3 RE(1)",
+          "number": 1,
+          "title": "Automated mechanisms for security functionality verification",
+          "paraphrased_description": "Enhancement to SR 3.3 (Security functionality verification) strengthening capability for: automated mechanisms for security functionality verification."
+        },
+        {
+          "id": "SR 3.3 RE(2)",
+          "number": 2,
+          "title": "Security functionality verification during normal operation",
+          "paraphrased_description": "Enhancement to SR 3.3 (Security functionality verification) strengthening capability for: security functionality verification during normal operation."
+        }
+      ]
+    },
+    {
+      "id": "SR 3.4",
+      "clause": "7.6",
+      "fr_id": "FR 3",
+      "base_number": "3.4",
+      "component_type": "system",
+      "title": "Software and information integrity",
+      "paraphrased_description": "[System] Detect unauthorized modifications to software, firmware, configuration files, and critical operational data.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "SR 3.4",
+        "SL3": "SR 3.4 (1)",
+        "SL4": "SR 3.4 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 3.4 RE(1)",
+          "number": 1,
+          "title": "Automated notification about integrity violations",
+          "paraphrased_description": "Enhancement to SR 3.4 (Software and information integrity) strengthening capability for: automated notification about integrity violations."
+        }
+      ]
+    },
+    {
+      "id": "SR 3.5",
+      "clause": "7.7",
+      "fr_id": "FR 3",
+      "base_number": "3.5",
+      "component_type": "system",
+      "title": "Input validation",
+      "paraphrased_description": "[System] Validate syntax, bounds, and content of all external inputs before processing to prevent injection or corruption.",
+      "security_levels": {
+        "SL1": "SR 3.5",
+        "SL2": "SR 3.5",
+        "SL3": "SR 3.5",
+        "SL4": "SR 3.5"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 3.6",
+      "clause": "7.8",
+      "fr_id": "FR 3",
+      "base_number": "3.6",
+      "component_type": "system",
+      "title": "Deterministic output",
+      "paraphrased_description": "[System] Ensure deterministic, safe system outputs even under fault or abnormal operating conditions.",
+      "security_levels": {
+        "SL1": "SR 3.6",
+        "SL2": "SR 3.6",
+        "SL3": "SR 3.6",
+        "SL4": "SR 3.6"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 3.7",
+      "clause": "7.9",
+      "fr_id": "FR 3",
+      "base_number": "3.7",
+      "component_type": "system",
+      "title": "Error handling",
+      "paraphrased_description": "[System] Handle error conditions safely without leaking sensitive internal state or leaving the system in an insecure state.",
+      "security_levels": {
+        "SL1": "Not Selected",
+        "SL2": "SR 3.7",
+        "SL3": "SR 3.7",
+        "SL4": "SR 3.7"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 3.8",
+      "clause": "7.10",
+      "fr_id": "FR 3",
+      "base_number": "3.8",
+      "component_type": "system",
+      "title": "Session integrity",
+      "paraphrased_description": "[System] Protect active session identifiers and session state against hijacking, replay, and prediction attacks.",
+      "security_levels": {
+        "SL1": "Not Selected",
+        "SL2": "SR 3.8",
+        "SL3": "SR 3.8 (1) (2)",
+        "SL4": "SR 3.8 (1) (2) (3)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 3.8 RE(1)",
+          "number": 1,
+          "title": "Invalidation of session IDs after session termination",
+          "paraphrased_description": "Enhancement to SR 3.8 (Session integrity) strengthening capability for: invalidation of session ids after session termination."
+        },
+        {
+          "id": "SR 3.8 RE(2)",
+          "number": 2,
+          "title": "Unique session ID generation",
+          "paraphrased_description": "Enhancement to SR 3.8 (Session integrity) strengthening capability for: unique session id generation."
+        },
+        {
+          "id": "SR 3.8 RE(3)",
+          "number": 3,
+          "title": "Randomness of session IDs",
+          "paraphrased_description": "Enhancement to SR 3.8 (Session integrity) strengthening capability for: randomness of session ids."
+        }
+      ]
+    },
+    {
+      "id": "SR 3.9",
+      "clause": "7.11",
+      "fr_id": "FR 3",
+      "base_number": "3.9",
+      "component_type": "system",
+      "title": "Protection of audit information",
+      "paraphrased_description": "[System] Protect stored audit logs and logging tools from unauthorized modification, deletion, or tampering.",
+      "security_levels": {
+        "SL1": "Not selected",
+        "SL2": "SR 3.9",
+        "SL3": "SR 3.9",
+        "SL4": "SR 3.9 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 3.9 RE(1)",
+          "number": 1,
+          "title": "Audit records on write-once media",
+          "paraphrased_description": "Enhancement to SR 3.9 (Protection of audit information) strengthening capability for: audit records on write-once media."
+        }
+      ]
+    },
+    {
+      "id": "SR 4.1",
+      "clause": "8.3",
+      "fr_id": "FR 4",
+      "base_number": "4.1",
+      "component_type": "system",
+      "title": "Information confidentiality",
+      "paraphrased_description": "[System] Protect the confidentiality of sensitive information at rest and in transit against unauthorized disclosure.",
+      "security_levels": {
+        "SL1": "SR 4.1",
+        "SL2": "SR 4.1 (1)",
+        "SL3": "SR 4.1 (1)",
+        "SL4": "SR 4.1 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 4.1 RE(1)",
+          "number": 1,
+          "title": "Protection of confidentiality at rest or in transit via untrusted",
+          "paraphrased_description": "Enhancement to SR 4.1 (Information confidentiality) strengthening capability for: protection of confidentiality at rest or in transit via untrusted."
+        },
+        {
+          "id": "SR 4.1 RE(2)",
+          "number": 2,
+          "title": "Protection of confidentiality across zone boundaries",
+          "paraphrased_description": "Enhancement to SR 4.1 (Information confidentiality) strengthening capability for: protection of confidentiality across zone boundaries."
+        }
+      ]
+    },
+    {
+      "id": "SR 4.2",
+      "clause": "8.4",
+      "fr_id": "FR 4",
+      "base_number": "4.2",
+      "component_type": "system",
+      "title": "Information persistence",
+      "paraphrased_description": "[System] Clear or sanitize residual sensitive data from shared memory, buffers, and storage before reuse or release.",
+      "security_levels": {
+        "SL1": "Not Selected",
+        "SL2": "SR 4.2",
+        "SL3": "SR 4.2 (1)",
+        "SL4": "SR 4.2 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 4.2 RE(1)",
+          "number": 1,
+          "title": "Purging of shared memory resources",
+          "paraphrased_description": "Enhancement to SR 4.2 (Information persistence) strengthening capability for: purging of shared memory resources."
+        }
+      ]
+    },
+    {
+      "id": "SR 4.3",
+      "clause": "8.5",
+      "fr_id": "FR 4",
+      "base_number": "4.3",
+      "component_type": "system",
+      "title": "Use of cryptography",
+      "paraphrased_description": "[System] Implement vetted, internationally recognized cryptographic algorithms, key sizes, and random number generation.",
+      "security_levels": {
+        "SL1": "SR 4.3",
+        "SL2": "SR 4.3",
+        "SL3": "SR 4.3",
+        "SL4": "SR 4.3"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 5.1",
+      "clause": "9.3",
+      "fr_id": "FR 5",
+      "base_number": "5.1",
+      "component_type": "system",
+      "title": "Network segmentation",
+      "paraphrased_description": "[System] Logically or physically segment control system networks from non-control networks and separate zones by security level.",
+      "security_levels": {
+        "SL1": "SR 5.1",
+        "SL2": "SR 5.1 (1)",
+        "SL3": "SR 5.1 (1) (2)",
+        "SL4": "SR 5.1 (1) (2) (3)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 5.1 RE(1)",
+          "number": 1,
+          "title": "Physical network segmentation",
+          "paraphrased_description": "Enhancement to SR 5.1 (Network segmentation) strengthening capability for: physical network segmentation."
+        },
+        {
+          "id": "SR 5.1 RE(2)",
+          "number": 2,
+          "title": "Independence from non-control system networks",
+          "paraphrased_description": "Enhancement to SR 5.1 (Network segmentation) strengthening capability for: independence from non-control system networks."
+        },
+        {
+          "id": "SR 5.1 RE(3)",
+          "number": 3,
+          "title": "Logical and physical isolation of critical networks",
+          "paraphrased_description": "Enhancement to SR 5.1 (Network segmentation) strengthening capability for: logical and physical isolation of critical networks."
+        }
+      ]
+    },
+    {
+      "id": "SR 5.2",
+      "clause": "9.4",
+      "fr_id": "FR 5",
+      "base_number": "5.2",
+      "component_type": "system",
+      "title": "Zone boundary protection",
+      "paraphrased_description": "[System] Monitor and control all communications crossing security zone boundaries using default-deny filtering at conduits.",
+      "security_levels": {
+        "SL1": "SR 5.2",
+        "SL2": "SR 5.2 (1)",
+        "SL3": "SR 5.2 (1) (2) (3)",
+        "SL4": "SR 5.2 (1) (2) (3)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 5.2 RE(1)",
+          "number": 1,
+          "title": "Deny by default, allow by exception",
+          "paraphrased_description": "Enhancement to SR 5.2 (Zone boundary protection) strengthening capability for: deny by default, allow by exception."
+        },
+        {
+          "id": "SR 5.2 RE(2)",
+          "number": 2,
+          "title": "Island mode",
+          "paraphrased_description": "Enhancement to SR 5.2 (Zone boundary protection) strengthening capability for: island mode."
+        },
+        {
+          "id": "SR 5.2 RE(3)",
+          "number": 3,
+          "title": "Fail close",
+          "paraphrased_description": "Enhancement to SR 5.2 (Zone boundary protection) strengthening capability for: fail close."
+        }
+      ]
+    },
+    {
+      "id": "SR 5.3",
+      "clause": "9.5",
+      "fr_id": "FR 5",
+      "base_number": "5.3",
+      "component_type": "system",
+      "title": "General purpose person-to-person communication restrictions",
+      "paraphrased_description": "[System] Restrict or block general-purpose person-to-person communications (such as email or chat) that could carry threats.",
+      "security_levels": {
+        "SL1": "SR 5.3",
+        "SL2": "SR 5.3",
+        "SL3": "SR 5.3 (1)",
+        "SL4": "SR 5.3 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 5.3 RE(1)",
+          "number": 1,
+          "title": "Prohibit all general purpose person-to-person communications",
+          "paraphrased_description": "Enhancement to SR 5.3 (General purpose person-to-person communication restrictions) strengthening capability for: prohibit all general purpose person-to-person communications."
+        }
+      ]
+    },
+    {
+      "id": "SR 5.4",
+      "clause": "9.6",
+      "fr_id": "FR 5",
+      "base_number": "5.4",
+      "component_type": "system",
+      "title": "Application partitioning",
+      "paraphrased_description": "[System] Partition applications, data, and services according to criticality to limit fault and compromise propagation.",
+      "security_levels": {
+        "SL1": "SR 5.4",
+        "SL2": "SR 5.4",
+        "SL3": "SR 5.4",
+        "SL4": "SR 5.4"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 6.1",
+      "clause": "10.3",
+      "fr_id": "FR 6",
+      "base_number": "6.1",
+      "component_type": "system",
+      "title": "Audit log accessibility",
+      "paraphrased_description": "[System] Provide authorized personnel and automated tools with read-only access to audit logs for review and analysis.",
+      "security_levels": {
+        "SL1": "SR 6.1",
+        "SL2": "SR 6.1",
+        "SL3": "SR 6.1 (1)",
+        "SL4": "SR 6.1 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 6.1 RE(1)",
+          "number": 1,
+          "title": "Programmatic access to audit logs",
+          "paraphrased_description": "Enhancement to SR 6.1 (Audit log accessibility) strengthening capability for: programmatic access to audit logs."
+        }
+      ]
+    },
+    {
+      "id": "SR 6.2",
+      "clause": "10.4",
+      "fr_id": "FR 6",
+      "base_number": "6.2",
+      "component_type": "system",
+      "title": "Continuous monitoring",
+      "paraphrased_description": "[System] Continuously monitor security mechanisms and operational activity to detect anomalous behavior and potential attacks.",
+      "security_levels": {
+        "SL1": "Not Selected",
+        "SL2": "SR 6.2",
+        "SL3": "SR 6.2",
+        "SL4": "SR 6.2"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 7.1",
+      "clause": "11.3",
+      "fr_id": "FR 7",
+      "base_number": "7.1",
+      "component_type": "system",
+      "title": "Denial of service protection",
+      "paraphrased_description": "[System] Maintain essential control functions and degrade gracefully when subjected to denial-of-service conditions.",
+      "security_levels": {
+        "SL1": "SR 7.1",
+        "SL2": "SR 7.1 (1)",
+        "SL3": "SR 7.1 (1) (2)",
+        "SL4": "SR 7.1 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 7.1 RE(1)",
+          "number": 1,
+          "title": "Manage communication loads",
+          "paraphrased_description": "Enhancement to SR 7.1 (Denial of service protection) strengthening capability for: manage communication loads."
+        },
+        {
+          "id": "SR 7.1 RE(2)",
+          "number": 2,
+          "title": "Limit DoS effects to other systems or networks",
+          "paraphrased_description": "Enhancement to SR 7.1 (Denial of service protection) strengthening capability for: limit dos effects to other systems or networks."
+        }
+      ]
+    },
+    {
+      "id": "SR 7.2",
+      "clause": "11.4",
+      "fr_id": "FR 7",
+      "base_number": "7.2",
+      "component_type": "system",
+      "title": "Resource management",
+      "paraphrased_description": "[System] Limit and manage computational, memory, and network resource consumption to prevent resource exhaustion.",
+      "security_levels": {
+        "SL1": "SR 7.2",
+        "SL2": "SR 7.2",
+        "SL3": "SR 7.2",
+        "SL4": "SR 7.2"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 7.3",
+      "clause": "11.5",
+      "fr_id": "FR 7",
+      "base_number": "7.3",
+      "component_type": "system",
+      "title": "Control system backup",
+      "paraphrased_description": "[System] Perform reliable, periodic backups of user, system, and configuration state without disrupting normal operations.",
+      "security_levels": {
+        "SL1": "SR 7.3",
+        "SL2": "SR 7.3 (1)",
+        "SL3": "SR 7.3 (1) (2)",
+        "SL4": "SR 7.3 (1) (2)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 7.3 RE(1)",
+          "number": 1,
+          "title": "Backup verification",
+          "paraphrased_description": "Enhancement to SR 7.3 (Control system backup) strengthening capability for: backup verification."
+        },
+        {
+          "id": "SR 7.3 RE(2)",
+          "number": 2,
+          "title": "Backup automation",
+          "paraphrased_description": "Enhancement to SR 7.3 (Control system backup) strengthening capability for: backup automation."
+        }
+      ]
+    },
+    {
+      "id": "SR 7.4",
+      "clause": "11.6",
+      "fr_id": "FR 7",
+      "base_number": "7.4",
+      "component_type": "system",
+      "title": "Control system recovery and reconstitution",
+      "paraphrased_description": "[System] Provide documented, reliable capabilities to recover and reconstitute the system to a known secure state.",
+      "security_levels": {
+        "SL1": "SR 7.4",
+        "SL2": "SR 7.4",
+        "SL3": "SR 7.4",
+        "SL4": "SR 7.4"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 7.5",
+      "clause": "11.7",
+      "fr_id": "FR 7",
+      "base_number": "7.5",
+      "component_type": "system",
+      "title": "Emergency power",
+      "paraphrased_description": "[System] Switch smoothly to emergency power sources and maintain safe operation or shutdown during primary power loss.",
+      "security_levels": {
+        "SL1": "SR 7.5",
+        "SL2": "SR 7.5",
+        "SL3": "SR 7.5",
+        "SL4": "SR 7.5"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 7.6",
+      "clause": "11.8",
+      "fr_id": "FR 7",
+      "base_number": "7.6",
+      "component_type": "system",
+      "title": "Network and security configuration settings",
+      "paraphrased_description": "[System] Configure and enforce documented security baselines and track changes to network and security settings.",
+      "security_levels": {
+        "SL1": "SR 7.6",
+        "SL2": "SR 7.6",
+        "SL3": "SR 7.6 (1)",
+        "SL4": "SR 7.6 (1)"
+      },
+      "enhancements": [
+        {
+          "id": "SR 7.6 RE(1)",
+          "number": 1,
+          "title": "Machine-readable reporting of current security settings",
+          "paraphrased_description": "Enhancement to SR 7.6 (Network and security configuration settings) strengthening capability for: machine-readable reporting of current security settings."
+        }
+      ]
+    },
+    {
+      "id": "SR 7.7",
+      "clause": "11.9",
+      "fr_id": "FR 7",
+      "base_number": "7.7",
+      "component_type": "system",
+      "title": "Least functionality",
+      "paraphrased_description": "[System] Restrict system capabilities to only essential ports, protocols, services, and functions needed for operation.",
+      "security_levels": {
+        "SL1": "SR 7.7",
+        "SL2": "SR 7.7",
+        "SL3": "SR 7.7",
+        "SL4": "SR 7.7"
+      },
+      "enhancements": []
+    },
+    {
+      "id": "SR 7.8",
+      "clause": "11.10",
+      "fr_id": "FR 7",
+      "base_number": "7.8",
+      "component_type": "system",
+      "title": "Control system component inventory",
+      "paraphrased_description": "[System] Maintain an accurate, up-to-date inventory of all hardware, software, and network components in the control system.",
+      "security_levels": {
+        "SL1": "Not Selected",
+        "SL2": "SR 7.8",
+        "SL3": "SR 7.8",
+        "SL4": "SR 7.8"
+      },
+      "enhancements": []
+    }
+  ]
+}
