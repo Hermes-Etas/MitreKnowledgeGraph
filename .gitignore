@@ -1,0 +1,49 @@
+# Licensed / copyrighted standards documents (NEVER commit to git)
+sources/licensed/
+data/licensed/
+*.pdf
+*IEC_62443*
+*IEC62443*
+*62443*Unprotected*
+DS_EN_IEC_62443*
+
+# Downloaded raw third-party datasets (fetched reproducibly by Round 2 adapters)
+data/raw/
+data/cache/
+data/staging/
+
+# Local tools & unpacked archives
+tools/loveer/
+*.tar.gz
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Go
+server/bin/
+*.exe
+
+# Node / JS
+node_modules/
+
+# Database & environment secrets
+.env
+.env.*
+!.env.example
+*.sqlite
+*.db
+pgdata/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

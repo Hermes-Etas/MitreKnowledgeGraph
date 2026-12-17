@@ -1,0 +1,163 @@
+# Machine-readable source catalog for MitreKnowledgeGraph
+# Round 1: Verified upstream repositories, versions, formats, licenses, and graph roles.
+# Round 2 adapters will consume this manifest to fetch and normalize datasets reproducibly.
+
+version: "1.0.0"
+updated: "2026-12-17"
+
+primary_sources:
+  - id: mitre-attack
+    name: "MITRE ATT&CK (Enterprise, ICS, Mobile)"
+    role: primary_threat_framework
+    repository: "https://github.com/mitre-attack/attack-stix-data"
+    pinned_version: "20.1"
+    release_date: "2026-11-05"
+    format: "STIX 2.1 JSON"
+    license: "Apache-2.0 / MITRE ATT&CK Terms of Use"
+    artifacts:
+      index: "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/v20.1/index.json"
+      enterprise: "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/v20.1/enterprise-attack/enterprise-attack-20.1.json"
+      ics: "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/v20.1/ics-attack/ics-attack-20.1.json"
+      mobile: "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/v20.1/mobile-attack/mobile-attack-20.1.json"
+    notes: "Canonical STIX 2.1 source of truth. Includes tactics, techniques, sub-techniques, mitigations, groups, software, campaigns, data components, ICS assets (x-mitre-asset), and revoked-by edges."
+
+  - id: mitre-d3fend
+    name: "MITRE D3FEND Ontology & ATT&CK Mappings"
+    role: primary_defense_framework
+    repository: "https://github.com/d3fend/d3fend-ontology"
+    pinned_version: "1.6.0"
+    format: "JSON-LD / RDF Turtle / OWL / CSV"
+    license: "MIT"
+    artifacts:
+      ontology_jsonld: "https://d3fend.mitre.org/ontologies/d3fend/1.6.0/d3fend.json"
+      ontology_ttl: "https://d3fend.mitre.org/ontologies/d3fend/1.6.0/d3fend.ttl"
+      full_mappings_json: "https://d3fend.mitre.org/ontologies/d3fend/1.6.0/d3fend-full-mappings.json"
+      full_mappings_csv: "https://d3fend.mitre.org/ontologies/d3fend/1.6.0/d3fend-full-mappings.csv"
+    notes: "Provides defensive tactics, techniques, digital artifacts, and ATT&CK (Enterprise + ICS) mappings. Adapter must follow ATT&CK revoked-by edges for ~19 techniques revoked in ATT&CK v19/v20."
+
+  - id: mitre-emb3d
+    name: "MITRE EMB3D Threat Model"
+    role: primary_embedded_threat_framework
+    repository: "https://github.com/mitre/emb3d"
+    pinned_version: "stix-2.1 (2026-12-07)"
+    format: "STIX 2.1 JSON + Jekyll JSON data"
+    license: "MITRE EMB3D Terms of Use"
+    artifacts:
+      stix_bundle: "https://raw.githubusercontent.com/mitre/emb3d/main/assets/emb3d-stix-2.1.json"
+      threats_json: "https://raw.githubusercontent.com/mitre/emb3d/main/_data/threats.json"
+      mappings_json: "https://raw.githubusercontent.com/mitre/emb3d/main/_data/threats_properties_mitigations_mappings.json"
+    notes: "573 STIX objects (81 TID threats, 89 MID mitigations, 59 PID properties, 343 relationships). Natively embeds CWE/CVE references on threats and IEC 62443-4-2 mappings on mitigations."
+
+  - id: owasp-asvs-5
+    name: "OWASP ASVS 5.0.0"
+    role: primary_appsec_standard
+    repository: "https://github.com/OWASP/ASVS"
+    pinned_version: "5.0.0"
+    release_date: "2025-05-30"
+    format: "JSON / Flat JSON / CSV / CycloneDX JSON"
+    license: "CC-BY-SA-4.0"
+    artifacts:
+      flat_json: "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0_release/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.flat.json"
+      structured_json: "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0_release/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.json"
+      csv: "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0_release/5.0/docs_en/OWASP_Application_Security_Verification_Standard_5.0.0_en.csv"
+      mapping_v5be_to_v500: "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0_release/5.0/mappings/mapping_v5.0.be_to_v5.0.0.yml"
+      mapping_v403_to_v500: "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0_release/5.0/mappings/mapping_v4.0.3_to_v5.0.0.yml"
+      mapping_v5be_cwe: "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0_release/5.0/mappings/v5.0.be_cwe_mapping.json"
+    notes: "345 requirements across 17 chapters (L1-L3). Inline CWE/NIST columns were removed in v5.0 in favor of OpenCRE; legacy v5.0.be_cwe_mapping.json + mapping_v5.0.be_to_v5.0.0.yml provide an additional direct CWE bridge."
+
+  - id: iec-62443-3-3
+    name: "IEC 62443-3-3:2019 (System Security Requirements and Security Levels)"
+    role: primary_compliance_standard
+    source_type: local_licensed_pdf
+    local_path: "sources/licensed/DS_EN_IEC_62443-3-3_2019_Unprotected.pdf"
+    gitignored: true
+    license: "Proprietary (IEC Copyright) — paraphrased output only"
+    notes: "Keep official FR/SR/RE identifiers, official titles, and SL1-SL4 mappings; paraphrase all requirement body text."
+
+  - id: iec-62443-4-2
+    name: "IEC 62443-4-2:2019 (Technical Security Requirements for IACS Components)"
+    role: primary_compliance_standard
+    source_type: local_licensed_pdf
+    local_path: "sources/licensed/DS_EN_IEC_62443-4-2_2019_Unprotected.pdf"
+    gitignored: true
+    license: "Proprietary (IEC Copyright) — paraphrased output only"
+    notes: "Keep official FR/CR/EDR/HDR/NDR/SAR/RE identifiers, official titles, and SL1-SL4 mappings; paraphrase all requirement body text. Directly referenced by MITRE EMB3D mitigations."
+
+bridge_sources:
+  - id: mitre-cwe
+    name: "MITRE CWE (Common Weakness Enumeration)"
+    role: bridge_weakness_taxonomy
+    url: "https://cwe.mitre.org/data/xml/cwec_latest.xml.zip"
+    pinned_version: "4.20"
+    format: "XML (zipped)"
+    license: "MITRE CWE Terms of Use"
+    bridges:
+      - "EMB3D Threats <-> CWE"
+      - "OWASP ASVS <-> CWE (via OpenCRE & v5.0.be mapping)"
+      - "CWE <-> CAPEC"
+      - "CWE Common_Consequences -> STRIDE classification"
+      - "CWE View-1358 (ICS/OT Weaknesses)"
+
+  - id: mitre-capec
+    name: "MITRE CAPEC (Common Attack Pattern Enumeration and Classification)"
+    role: bridge_attack_patterns
+    repository: "https://github.com/mitre/cti"
+    pinned_version: "3.9"
+    format: "XML + STIX 2.1 JSON"
+    license: "MITRE CAPEC Terms of Use"
+    artifacts:
+      xml: "https://capec.mitre.org/data/xml/capec_latest.xml"
+      stix_2_1: "https://raw.githubusercontent.com/mitre/cti/master/capec/2.1/stix-capec.json"
+    bridges:
+      - "CWE <-> CAPEC <-> MITRE ATT&CK (Taxonomy_Mappings)"
+
+  - id: owasp-opencre
+    name: "OWASP OpenCRE (Common Requirement Enumeration)"
+    role: bridge_requirements_graph
+    repository: "https://github.com/OWASP/OpenCRE"
+    api_base: "https://www.opencre.org/rest/v1/"
+    format: "REST JSON API / SQLite / YAML"
+    license: "CC0-1.0"
+    bridges:
+      - "OWASP ASVS 5.0 <-> CRE <-> CWE <-> CAPEC <-> NIST SP 800-53 <-> ISO 27001"
+
+  - id: ctid-mappings-explorer
+    name: "MITRE CTID Mappings Explorer"
+    role: bridge_control_frameworks
+    repository: "https://github.com/center-for-threat-informed-defense/mappings-explorer"
+    format: "JSON / YAML / CSV / STIX"
+    license: "Apache-2.0"
+    artifacts:
+      nist_800_53_rev5: "mappings/nist_800_53/attack-16.1/nist_800_53-rev5/enterprise/"
+    bridges:
+      - "MITRE ATT&CK <-> NIST SP 800-53 Rev 5 (which bridges to OpenCRE/ASVS and IEC 62443 via NIST SP 800-82)"
+
+  - id: stride-lm-curated
+    name: "STRIDE-LM Taxonomy & Curated Mappings"
+    role: threat_modeling_taxonomy
+    format: "In-repo curated YAML/JSON + deterministic derivation rules"
+    license: "MIT (in-repo)"
+    reference_sources:
+      - name: "OWASP SecOpsTM"
+        repository: "https://github.com/ellipse2v/SecOpsTM"
+        license: "Apache-2.0"
+        notes: "Reference STRIDE <-> ATT&CK / CAPEC / CWE / D3FEND / ASVS mappings."
+      - name: "OWASP pytm"
+        repository: "https://github.com/izar/pytm"
+        license: "MIT"
+        notes: "Reference STRIDE threat library with CWE & ASVS tags."
+    notes: "No single upstream STIX feed exists for STRIDE-LM. Modeled via: (1) canonical 7-category STRIDE-LM taxonomy, (2) deterministic ATT&CK Tactic -> STRIDE-LM rules (incl. TA0008/TA0109 -> LM), (3) CWE Common_Consequences -> STRIDE rules, and (4) technique-level curated overrides with provenance metadata."
+
+  - id: iec-62443-crosswalks
+    name: "IEC 62443 Cross-Framework Reference Mappings"
+    role: bridge_ot_compliance
+    reference_sources:
+      - name: "MITRE EMB3D Native IEC 62443-4-2 Mappings"
+        repository: "https://github.com/mitre/emb3d"
+        notes: "Primary authoritative mapping: EMB3D MID-* -> IEC 62443-4-2 CR/EDR/HDR/NDR/SAR."
+      - name: "NIST SP 800-82 Rev 3 (NIST SP 800-53 Rev 5 <-> ISA/IEC 62443-3-3)"
+        url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+        notes: "Authoritative crosswalk connecting NIST 800-53 Rev 5 controls to IEC 62443-3-3 SRs."
+      - name: "dawuds/OT-Security (Community Reference)"
+        repository: "https://github.com/dawuds/OT-Security"
+        notes: "Community JSON cross-references (iec62443-to-nist80082.json, mitre-to-controls.json) useful for validation."
