@@ -1,0 +1,1293 @@
+openapi: 3.1.0
+info:
+  title: "mitre-knowledge-graph"
+  version: "0.1.0"
+  description: "Generated deterministically from model/model.json by er-mcp"
+paths:
+  /api/v1/asvs_requirements:
+    get:
+      operationId: listAsvsRequirements
+      summary: List asvs_requirements
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AsvsRequirements'
+    post:
+      operationId: createAsvsRequirements
+      summary: Create asvs_requirements
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AsvsRequirements'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsvsRequirements'
+  /api/v1/asvs_requirements/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getAsvsRequirements
+      summary: Get asvs_requirements by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AsvsRequirements'
+  /api/v1/attack_entities:
+    get:
+      operationId: listAttackEntities
+      summary: List attack_entities
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AttackEntities'
+    post:
+      operationId: createAttackEntities
+      summary: Create attack_entities
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttackEntities'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttackEntities'
+  /api/v1/attack_entities/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getAttackEntities
+      summary: Get attack_entities by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttackEntities'
+  /api/v1/capec_patterns:
+    get:
+      operationId: listCapecPatterns
+      summary: List capec_patterns
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CapecPatterns'
+    post:
+      operationId: createCapecPatterns
+      summary: Create capec_patterns
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CapecPatterns'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CapecPatterns'
+  /api/v1/capec_patterns/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getCapecPatterns
+      summary: Get capec_patterns by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CapecPatterns'
+  /api/v1/cwe_weaknesses:
+    get:
+      operationId: listCweWeaknesses
+      summary: List cwe_weaknesses
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CweWeaknesses'
+    post:
+      operationId: createCweWeaknesses
+      summary: Create cwe_weaknesses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CweWeaknesses'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CweWeaknesses'
+  /api/v1/cwe_weaknesses/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getCweWeaknesses
+      summary: Get cwe_weaknesses by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CweWeaknesses'
+  /api/v1/d3fend_entities:
+    get:
+      operationId: listD3fendEntities
+      summary: List d3fend_entities
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/D3fendEntities'
+    post:
+      operationId: createD3fendEntities
+      summary: Create d3fend_entities
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/D3fendEntities'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/D3fendEntities'
+  /api/v1/d3fend_entities/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getD3fendEntities
+      summary: Get d3fend_entities by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/D3fendEntities'
+  /api/v1/emb3d_entities:
+    get:
+      operationId: listEmb3dEntities
+      summary: List emb3d_entities
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Emb3dEntities'
+    post:
+      operationId: createEmb3dEntities
+      summary: Create emb3d_entities
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Emb3dEntities'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Emb3dEntities'
+  /api/v1/emb3d_entities/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getEmb3dEntities
+      summary: Get emb3d_entities by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Emb3dEntities'
+  /api/v1/frameworks:
+    get:
+      operationId: listFrameworks
+      summary: List frameworks
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Frameworks'
+    post:
+      operationId: createFrameworks
+      summary: Create frameworks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Frameworks'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Frameworks'
+  /api/v1/frameworks/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getFrameworks
+      summary: Get frameworks by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Frameworks'
+  /api/v1/graph_edges:
+    get:
+      operationId: listGraphEdges
+      summary: List graph_edges
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GraphEdges'
+    post:
+      operationId: createGraphEdges
+      summary: Create graph_edges
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GraphEdges'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphEdges'
+  /api/v1/graph_edges/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getGraphEdges
+      summary: Get graph_edges by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphEdges'
+  /api/v1/graph_nodes:
+    get:
+      operationId: listGraphNodes
+      summary: List graph_nodes
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/GraphNodes'
+    post:
+      operationId: createGraphNodes
+      summary: Create graph_nodes
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GraphNodes'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphNodes'
+  /api/v1/graph_nodes/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getGraphNodes
+      summary: Get graph_nodes by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphNodes'
+  /api/v1/iec62443_requirements:
+    get:
+      operationId: listIec62443Requirements
+      summary: List iec62443_requirements
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Iec62443Requirements'
+    post:
+      operationId: createIec62443Requirements
+      summary: Create iec62443_requirements
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Iec62443Requirements'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Iec62443Requirements'
+  /api/v1/iec62443_requirements/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getIec62443Requirements
+      summary: Get iec62443_requirements by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Iec62443Requirements'
+  /api/v1/nist80053_controls:
+    get:
+      operationId: listNist80053Controls
+      summary: List nist80053_controls
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Nist80053Controls'
+    post:
+      operationId: createNist80053Controls
+      summary: Create nist80053_controls
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Nist80053Controls'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nist80053Controls'
+  /api/v1/nist80053_controls/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getNist80053Controls
+      summary: Get nist80053_controls by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Nist80053Controls'
+  /api/v1/opencre_items:
+    get:
+      operationId: listOpencreItems
+      summary: List opencre_items
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/OpencreItems'
+    post:
+      operationId: createOpencreItems
+      summary: Create opencre_items
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpencreItems'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpencreItems'
+  /api/v1/opencre_items/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getOpencreItems
+      summary: Get opencre_items by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpencreItems'
+  /api/v1/stride_lm_categories:
+    get:
+      operationId: listStrideLmCategories
+      summary: List stride_lm_categories
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StrideLmCategories'
+    post:
+      operationId: createStrideLmCategories
+      summary: Create stride_lm_categories
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StrideLmCategories'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StrideLmCategories'
+  /api/v1/stride_lm_categories/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getStrideLmCategories
+      summary: Get stride_lm_categories by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StrideLmCategories'
+  /api/v1/views/v_asvs_version_crosswalk:
+    get:
+      operationId: queryViewVAsvsVersionCrosswalk
+      summary: Query view v_asvs_version_crosswalk
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VAsvsVersionCrosswalkView'
+  /api/v1/views/v_attack_defenses:
+    get:
+      operationId: queryViewVAttackDefenses
+      summary: Query view v_attack_defenses
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VAttackDefensesView'
+  /api/v1/views/v_graph_edges_enriched:
+    get:
+      operationId: queryViewVGraphEdgesEnriched
+      summary: Query view v_graph_edges_enriched
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VGraphEdgesEnrichedView'
+  /api/v1/views/v_iec62443_traceability:
+    get:
+      operationId: queryViewVIec62443Traceability
+      summary: Query view v_iec62443_traceability
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VIec62443TraceabilityView'
+  /api/v1/views/v_stride_lm_threat_matrix:
+    get:
+      operationId: queryViewVStrideLmThreatMatrix
+      summary: Query view v_stride_lm_threat_matrix
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VStrideLmThreatMatrixView'
+  /api/v2/tables/graph_nodes/records:
+    get:
+      operationId: extNocodbExplorationServiceEndpoint1
+      summary: "GET /api/v2/tables/graph_nodes/records (NocoDB Exploration Service)"
+      x-external-system: "ext_nocodb"
+      x-protocol: "PostgreSQL / REST"
+      x-auth-type: "bearer_token"
+      x-target-entity: "tbl_graph_nodes"
+      responses:
+        '200':
+          description: OK
+  /api/v2/tables/v_iec62443_traceability/records:
+    get:
+      operationId: extNocodbExplorationServiceEndpoint2
+      summary: "GET /api/v2/tables/v_iec62443_traceability/records (NocoDB Exploration Service)"
+      x-external-system: "ext_nocodb"
+      x-protocol: "PostgreSQL / REST"
+      x-auth-type: "bearer_token"
+      x-target-entity: "view_iec62443_traceability"
+      responses:
+        '200':
+          description: OK
+  /assets/emb3d-stix-2.1.json:
+    get:
+      operationId: extMitreStixOntologyFeedsEndpoint3
+      summary: "GET /assets/emb3d-stix-2.1.json (MITRE STIX & Ontology Feeds)"
+      x-external-system: "ext_mitre_feeds"
+      x-protocol: "HTTPS / STIX 2.1 / JSON-LD / XML"
+      x-auth-type: "none"
+      x-target-entity: "tbl_emb3d_entities"
+      responses:
+        '200':
+          description: OK
+  /enterprise-attack-20.1.json:
+    get:
+      operationId: extMitreStixOntologyFeedsEndpoint1
+      summary: "GET /enterprise-attack-20.1.json (MITRE STIX & Ontology Feeds)"
+      x-external-system: "ext_mitre_feeds"
+      x-protocol: "HTTPS / STIX 2.1 / JSON-LD / XML"
+      x-auth-type: "none"
+      x-target-entity: "tbl_attack_entities"
+      responses:
+        '200':
+          description: OK
+  /ontologies/d3fend/1.6.0/d3fend-full-mappings.json:
+    get:
+      operationId: extMitreStixOntologyFeedsEndpoint2
+      summary: "GET /ontologies/d3fend/1.6.0/d3fend-full-mappings.json (MITRE STIX & Ontology Feeds)"
+      x-external-system: "ext_mitre_feeds"
+      x-protocol: "HTTPS / STIX 2.1 / JSON-LD / XML"
+      x-auth-type: "none"
+      x-target-entity: "tbl_d3fend_entities"
+      responses:
+        '200':
+          description: OK
+  /standard/ASVS:
+    get:
+      operationId: extOwaspAsvsOpencreApiEndpoint1
+      summary: "GET /standard/ASVS (OWASP ASVS & OpenCRE API)"
+      x-external-system: "ext_owasp_opencre"
+      x-protocol: "HTTPS / REST JSON"
+      x-auth-type: "none"
+      x-target-entity: "tbl_opencre_items"
+      responses:
+        '200':
+          description: OK
+  /standard/CWE:
+    get:
+      operationId: extOwaspAsvsOpencreApiEndpoint2
+      summary: "GET /standard/CWE (OWASP ASVS & OpenCRE API)"
+      x-external-system: "ext_owasp_opencre"
+      x-protocol: "HTTPS / REST JSON"
+      x-auth-type: "none"
+      x-target-entity: "tbl_cwe_weaknesses"
+      responses:
+        '200':
+          description: OK
+components:
+  schemas:
+    AsvsVersion:
+      type: string
+      description: "OWASP ASVS specification version"
+      enum:
+        - "5.0.0"
+        - "4.0.3"
+    AttackDomain:
+      type: string
+      description: "MITRE ATT&CK technology matrix domain"
+      enum:
+        - "enterprise"
+        - "ics"
+        - "mobile"
+    ConfidenceLevel:
+      type: string
+      description: "Provenance confidence tier for knowledge-graph edges"
+      enum:
+        - "high"
+        - "medium"
+        - "inferred"
+    D3fendKind:
+      type: string
+      description: "MITRE D3FEND ontology entity kind"
+      enum:
+        - "defensive_tactic"
+        - "defensive_technique"
+        - "digital_artifact"
+    Emb3dKind:
+      type: string
+      description: "MITRE EMB3D entity kind"
+      enum:
+        - "embedded_property"
+        - "embedded_threat"
+        - "embedded_mitigation"
+    FrameworkId:
+      type: string
+      description: "Canonical framework identifiers across primary and bridge datasets"
+      enum:
+        - "mitre_attack"
+        - "mitre_d3fend"
+        - "mitre_emb3d"
+        - "owasp_asvs"
+        - "iec_62443_3_3"
+        - "iec_62443_4_2"
+        - "mitre_cwe"
+        - "mitre_capec"
+        - "owasp_opencre"
+        - "nist_800_53"
+        - "stride_lm"
+    IecComponentType:
+      type: string
+      description: "IEC 62443 target scope (system SR vs component CR/SAR/EDR/HDR/NDR)"
+      enum:
+        - "system"
+        - "common"
+        - "software_application"
+        - "embedded_device"
+        - "host_device"
+        - "network_device"
+    IecStandardPart:
+      type: string
+      description: "IEC 62443 part identifier"
+      enum:
+        - "3-3"
+        - "4-2"
+    StrideLmCode:
+      type: string
+      description: "STRIDE-LM threat category code"
+      enum:
+        - "S"
+        - "T"
+        - "R"
+        - "I"
+        - "D"
+        - "E"
+        - "LM"
+    AsvsRequirements:
+      type: object
+      description: "OWASP ASVS v5.0.0 and v4.0.3 verification requirements with L1-L3 flags."
+      properties:
+        node_id:
+          type: string
+          maxLength: 255
+        asvs_version:
+          $ref: '#/components/schemas/AsvsVersion'
+        chapter_id:
+          type: string
+          maxLength: 16
+        section_id:
+          type: string
+          maxLength: 32
+        req_id:
+          type: string
+          maxLength: 32
+        level_1:
+          type: boolean
+        level_2:
+          type: boolean
+        level_3:
+          type: boolean
+        nist_800_63_ref:
+          type: [string, 'null']
+          maxLength: 128
+      required:
+        - node_id
+        - asvs_version
+        - chapter_id
+        - section_id
+        - req_id
+        - level_1
+        - level_2
+        - level_3
+    AttackEntities:
+      type: object
+      description: "MITRE ATT&CK Enterprise, ICS, and Mobile specific attributes (1:1 with graph_nodes)."
+      properties:
+        node_id:
+          type: string
+          maxLength: 255
+        attack_domain:
+          $ref: '#/components/schemas/AttackDomain'
+        stix_id:
+          type: [string, 'null']
+          maxLength: 128
+        stix_type:
+          type: [string, 'null']
+          maxLength: 64
+        platforms:
+          type: [string, 'null']
+          description: "Comma-separated platforms"
+        tactics:
+          type: [string, 'null']
+          description: "Comma-separated kill chain phase shortnames"
+        detection_guidance:
+          type: [string, 'null']
+      required:
+        - node_id
+        - attack_domain
+    CapecPatterns:
+      type: object
+      description: "MITRE CAPEC attack patterns bridging CWE weaknesses and MITRE ATT&CK techniques."
+      properties:
+        node_id:
+          type: string
+          maxLength: 255
+        capec_id:
+          type: string
+          maxLength: 32
+        abstraction:
+          type: [string, 'null']
+          maxLength: 64
+        status:
+          type: [string, 'null']
+          maxLength: 64
+        likelihood:
+          type: [string, 'null']
+          maxLength: 32
+        typical_severity:
+          type: [string, 'null']
+          maxLength: 32
+      required:
+        - node_id
+        - capec_id
+    CweWeaknesses:
+      type: object
+      description: "MITRE CWE weakness nodes acting as a bridge between EMB3D, ASVS, CAPEC, OpenCRE, and STRIDE-LM."
+      properties:
+        node_id:
+          type: string
+          maxLength: 255
+        cwe_id:
+          type: string
+          maxLength: 32
+        abstraction:
+          type: [string, 'null']
+          maxLength: 64
+        status:
+          type: [string, 'null']
+          maxLength: 64
+        is_ics_ot_view_1358:
+          type: boolean
+        consequence_scopes:
+          type: [string, 'null']
+          description: "Comma-separated CIA/Auth/Access scopes"
+      required:
+        - node_id
+        - cwe_id
+        - is_ics_ot_view_1358
+    D3fendEntities:
+      type: object
+      description: "MITRE D3FEND defensive tactics, defensive techniques, and digital artifacts (1:1 with graph_nodes)."
+      properties:
+        node_id:
+          type: string
+          maxLength: 255
+        d3fend_kind:
+          $ref: '#/components/schemas/D3fendKind'
+        ontology_class:
+          type: [string, 'null']
+          maxLength: 255
+      required:
+        - node_id
+        - d3fend_kind
+    Emb3dEntities:
+      type: object
+      description: "MITRE EMB3D embedded device properties (PID), threats (TID), and tiered mitigations (MID)."
+      properties:
+        node_id:
+          type: string
+          maxLength: 255
+        emb3d_kind:
+          $ref: '#/components/schemas/Emb3dKind'
+        category:
+          type: [string, 'null']
+          maxLength: 64
+        maturity_tier:
+          type: [string, 'null']
+          maxLength: 64
+          description: "foundational / intermediate / leading or threat maturity"
+        is_subproperty:
+          type: boolean
+      required:
+        - node_id
+        - emb3d_kind
+        - is_subproperty
+    Frameworks:
+      type: object
+      description: "Registry of all 11 cybersecurity frameworks and taxonomies represented in the knowledge graph."
+      properties:
+        id:
+          $ref: '#/components/schemas/FrameworkId'
+          description: "Canonical framework key"
+        name:
+          type: string
+          maxLength: 160
+          description: "Display name"
+        version:
+          type: [string, 'null']
+          maxLength: 64
+          description: "Pinned upstream version"
+        role:
+          type: string
+          maxLength: 64
+          description: "primary or bridge"
+        license:
+          type: [string, 'null']
+          maxLength: 160
+        repository_url:
+          type: [string, 'null']
+          maxLength: 512
+        description:
+          type: [string, 'null']
+      required:
+        - id
+        - name
+        - role
+    GraphEdges:
+      type: object
+      description: "Directed, provenance-tagged relationships uniting threats, weaknesses, defenses, and compliance targets."
+      properties:
+        id:
+          type: integer
+          format: int64
+        source_node_id:
+          type: string
+          maxLength: 255
+          description: "FK to graph_nodes.canonical_id"
+        target_node_id:
+          type: string
+          maxLength: 255
+          description: "FK to graph_nodes.canonical_id"
+        relationship_type:
+          type: string
+          maxLength: 64
+          description: "e.g. mitigates, defends_against, maps_to_compliance, maps_to_stride_lm"
+        provenance:
+          type: string
+          maxLength: 64
+          description: "e.g. official_stix, official_ontology, opencre_api, ctid_mapping"
+        confidence:
+          $ref: '#/components/schemas/ConfidenceLevel'
+        source_dataset:
+          type: string
+          maxLength: 128
+        metadata_json:
+          type: [object, 'null']
+      required:
+        - id
+        - source_node_id
+        - target_node_id
+        - relationship_type
+        - provenance
+        - confidence
+        - source_dataset
+    GraphNodes:
+      type: object
+      description: "Supertype node table holding every canonical entity across all 11 frameworks for unified graph traversal and NocoDB linking."
+      properties:
+        canonical_id:
+          type: string
+          maxLength: 255
+          description: "Deterministic global ID, e.g. attack:enterprise:T1059.001"
+        framework_id:
+          $ref: '#/components/schemas/FrameworkId'
+          description: "Owning framework"
+        entity_type:
+          type: string
+          maxLength: 64
+          description: "Normalized entity type"
+        external_id:
+          type: string
+          maxLength: 128
+          description: "Official upstream identifier, e.g. T1059.001, D3-PSA, SR 1.1"
+        name:
+          type: string
+          maxLength: 512
+          description: "Human-readable title"
+        description:
+          type: [string, 'null']
+          description: "Description (paraphrased for IEC 62443)"
+        version:
+          type: [string, 'null']
+          maxLength: 64
+        domain:
+          type: [string, 'null']
+          maxLength: 64
+          description: "Sub-domain or standard version"
+        is_deprecated:
+          type: boolean
+        is_revoked:
+          type: boolean
+        reference_url:
+          type: [string, 'null']
+          maxLength: 1024
+        metadata_json:
+          type: [object, 'null']
+          description: "Raw framework-specific extension attributes"
+      required:
+        - canonical_id
+        - framework_id
+        - entity_type
+        - external_id
+        - name
+        - is_deprecated
+        - is_revoked
+    Iec62443Requirements:
+      type: object
+      description: "Paraphrased IEC 62443-3-3 (System) and IEC 62443-4-2 (Component) FRs, requirements, enhancements, and SL1-SL4 vectors."
+      properties:
+        node_id:
+          type: string
+          maxLength: 255
+        standard_part:
+          $ref: '#/components/schemas/IecStandardPart'
+        fr_id:
+          type: string
+          maxLength: 16
+          description: "FR 1 .. FR 7"
+        base_number:
+          type: [string, 'null']
+          maxLength: 16
+          description: "Shared requirement number e.g. 1.1, 3.14"
+        clause:
+          type: [string, 'null']
+          maxLength: 32
+        component_type:
+          $ref: '#/components/schemas/IecComponentType'
+        is_enhancement:
+          type: boolean
+        re_number:
+          type: [integer, 'null']
+          format: int32
+        sl1_requirement:
+          type: [string, 'null']
+          maxLength: 128
+        sl2_requirement:
+          type: [string, 'null']
+          maxLength: 128
+        sl3_requirement:
+          type: [string, 'null']
+          maxLength: 128
+        sl4_requirement:
+          type: [string, 'null']
+          maxLength: 128
+        is_paraphrased:
+          type: boolean
+      required:
+        - node_id
+        - standard_part
+        - fr_id
+        - component_type
+        - is_enhancement
+        - is_paraphrased
+    Nist80053Controls:
+      type: object
+      description: "NIST SP 800-53 Rev 5 control nodes bridging ATT&CK (CTID), OpenCRE, and IEC 62443 (NIST SP 800-82)."
+      properties:
+        node_id:
+          type: string
+          maxLength: 255
+        control_id:
+          type: string
+          maxLength: 32
+        control_family:
+          type: [string, 'null']
+          maxLength: 64
+        revision:
+          type: string
+          maxLength: 32
+      required:
+        - node_id
+        - control_id
+        - revision
+    OpencreItems:
+      type: object
+      description: "OWASP OpenCRE Common Requirement Enumeration hub nodes (CC0-1.0)."
+      properties:
+        node_id:
+          type: string
+          maxLength: 255
+        cre_id:
+          type: string
+          maxLength: 64
+        tags:
+          type: [string, 'null']
+      required:
+        - node_id
+        - cre_id
+    StrideLmCategories:
+      type: object
+      description: "The 7 STRIDE-LM threat modeling categories (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege, Lateral Movement)."
+      properties:
+        node_id:
+          type: string
+          maxLength: 255
+        stride_code:
+          $ref: '#/components/schemas/StrideLmCode'
+        negated_property:
+          type: string
+          maxLength: 128
+      required:
+        - node_id
+        - stride_code
+        - negated_property
+    VAsvsVersionCrosswalkView:
+      type: object
+      description: "Cross-version traceability linking OWASP ASVS v5.0.0 requirements to v4.0.3 predecessors and linked CWE / OpenCRE nodes."
+      properties:
+        asvs_5_id:
+          type: string
+        asvs_5_chapter:
+          type: string
+        asvs_5_description:
+          type: string
+        asvs_4_id:
+          type: string
+        asvs_4_description:
+          type: string
+    VAttackDefensesView:
+      type: object
+      description: "Maps MITRE ATT&CK techniques to D3FEND defenses, ATT&CK mitigations, NIST 800-53 controls, and IEC 62443 SRs."
+      properties:
+        attack_domain:
+          type: string
+        attack_id:
+          type: string
+        attack_name:
+          type: string
+        defense_framework:
+          type: string
+        defense_id:
+          type: string
+        defense_name:
+          type: string
+        relationship_type:
+          type: string
+        provenance:
+          type: string
+    VGraphEdgesEnrichedView:
+      type: object
+      description: "Human-readable edge explorer joining source and target node names, frameworks, and external IDs for NocoDB."
+      properties:
+        edge_id:
+          type: integer
+          format: int64
+        source_framework:
+          type: string
+        source_external_id:
+          type: string
+        source_name:
+          type: string
+        relationship_type:
+          type: string
+        target_framework:
+          type: string
+        target_external_id:
+          type: string
+        target_name:
+          type: string
+        provenance:
+          type: string
+        confidence:
+          type: string
+    VIec62443TraceabilityView:
+      type: object
+      description: "Compliance traceability connecting IEC 62443-3-3 & 4-2 requirements to EMB3D mitigations, ATT&CK ICS techniques, NIST 800-53 controls, and STRIDE-LM."
+      properties:
+        standard_part:
+          type: string
+        fr_id:
+          type: string
+        iec_id:
+          type: string
+        iec_title:
+          type: string
+        related_framework:
+          type: string
+        related_id:
+          type: string
+        related_name:
+          type: string
+        relationship_type:
+          type: string
+        provenance:
+          type: string
+    VStrideLmThreatMatrixView:
+      type: object
+      description: "Unified STRIDE-LM view showing all mapped ATT&CK, EMB3D, CWE, ASVS, and IEC 62443 entities per threat category."
+      properties:
+        stride_code:
+          type: string
+        stride_name:
+          type: string
+        entity_framework:
+          type: string
+        entity_type:
+          type: string
+        external_id:
+          type: string
+        entity_name:
+          type: string
+        provenance:
+          type: string
+        confidence:
+          type: string

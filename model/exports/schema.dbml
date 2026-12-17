@@ -1,0 +1,182 @@
+Project "mitre-knowledge-graph" {
+  database_type: "postgres"
+  Note: 'Model version 0.1.0'
+}
+
+Table asvs_requirements {
+  node_id string(255) [pk, not null]
+  asvs_version string [not null]
+  chapter_id string(16) [not null]
+  section_id string(32) [not null]
+  req_id string(32) [not null]
+  level_1 bool [not null, default: `false`]
+  level_2 bool [not null, default: `false`]
+  level_3 bool [not null, default: `false`]
+  nist_800_63_ref string(128)
+
+  indexes {
+    (asvs_version, chapter_id) [name: 'idx_asvs_ver_chapter']
+  }
+  Note: 'OWASP ASVS v5.0.0 and v4.0.3 verification requirements with L1-L3 flags.'
+}
+
+Table attack_entities {
+  node_id string(255) [pk, not null]
+  attack_domain string [not null]
+  stix_id string(128)
+  stix_type string(64)
+  platforms text [note: 'Comma-separated platforms']
+  tactics text [note: 'Comma-separated kill chain phase shortnames']
+  detection_guidance text
+
+  indexes {
+    attack_domain [name: 'idx_attack_domain']
+  }
+  Note: 'MITRE ATT&CK Enterprise, ICS, and Mobile specific attributes (1:1 with graph_nodes).'
+}
+
+Table capec_patterns {
+  node_id string(255) [pk, not null]
+  capec_id string(32) [not null, unique]
+  abstraction string(64)
+  status string(64)
+  likelihood string(32)
+  typical_severity string(32)
+  Note: 'MITRE CAPEC attack patterns bridging CWE weaknesses and MITRE ATT&CK techniques.'
+}
+
+Table cwe_weaknesses {
+  node_id string(255) [pk, not null]
+  cwe_id string(32) [not null, unique]
+  abstraction string(64)
+  status string(64)
+  is_ics_ot_view_1358 bool [not null, default: `false`]
+  consequence_scopes text [note: 'Comma-separated CIA/Auth/Access scopes']
+  Note: 'MITRE CWE weakness nodes acting as a bridge between EMB3D, ASVS, CAPEC, OpenCRE, and STRIDE-LM.'
+}
+
+Table d3fend_entities {
+  node_id string(255) [pk, not null]
+  d3fend_kind string [not null]
+  ontology_class string(255)
+  Note: 'MITRE D3FEND defensive tactics, defensive techniques, and digital artifacts (1:1 with graph_nodes).'
+}
+
+Table emb3d_entities {
+  node_id string(255) [pk, not null]
+  emb3d_kind string [not null]
+  category string(64)
+  maturity_tier string(64) [note: 'foundational / intermediate / leading or threat maturity']
+  is_subproperty bool [not null, default: `false`]
+  Note: 'MITRE EMB3D embedded device properties (PID), threats (TID), and tiered mitigations (MID).'
+}
+
+Table frameworks {
+  id string [pk, not null, note: 'Canonical framework key']
+  name string(160) [not null, note: 'Display name']
+  version string(64) [note: 'Pinned upstream version']
+  role string(64) [not null, note: 'primary or bridge']
+  license string(160)
+  repository_url string(512)
+  description text
+  Note: 'Registry of all 11 cybersecurity frameworks and taxonomies represented in the knowledge graph.'
+}
+
+Table graph_edges {
+  id bigint [pk, not null, increment]
+  source_node_id string(255) [not null, note: 'FK to graph_nodes.canonical_id']
+  target_node_id string(255) [not null, note: 'FK to graph_nodes.canonical_id']
+  relationship_type string(64) [not null, note: 'e.g. mitigates, defends_against, maps_to_compliance, maps_to_stride_lm']
+  provenance string(64) [not null, note: 'e.g. official_stix, official_ontology, opencre_api, ctid_mapping']
+  confidence string [not null, default: `'high'`]
+  source_dataset string(128) [not null]
+  metadata_json json
+
+  indexes {
+    (source_node_id, target_node_id, relationship_type, provenance) [unique, name: 'uq_graph_edges_quad']
+    source_node_id [name: 'idx_graph_edges_source']
+    target_node_id [name: 'idx_graph_edges_target']
+    relationship_type [name: 'idx_graph_edges_rel_type']
+  }
+  Note: 'Directed, provenance-tagged relationships uniting threats, weaknesses, defenses, and compliance targets.'
+}
+
+Table graph_nodes {
+  canonical_id string(255) [pk, not null, note: 'Deterministic global ID, e.g. attack:enterprise:T1059.001']
+  framework_id string [not null, note: 'Owning framework']
+  entity_type string(64) [not null, note: 'Normalized entity type']
+  external_id string(128) [not null, note: 'Official upstream identifier, e.g. T1059.001, D3-PSA, SR 1.1']
+  name string(512) [not null, note: 'Human-readable title']
+  description text [note: 'Description (paraphrased for IEC 62443)']
+  version string(64)
+  domain string(64) [note: 'Sub-domain or standard version']
+  is_deprecated bool [not null, default: `false`]
+  is_revoked bool [not null, default: `false`]
+  reference_url string(1024)
+  metadata_json json [note: 'Raw framework-specific extension attributes']
+
+  indexes {
+    framework_id [name: 'idx_graph_nodes_framework']
+    entity_type [name: 'idx_graph_nodes_type']
+    external_id [name: 'idx_graph_nodes_ext_id']
+  }
+  Note: 'Supertype node table holding every canonical entity across all 11 frameworks for unified graph traversal and NocoDB linking.'
+}
+
+Table iec62443_requirements {
+  node_id string(255) [pk, not null]
+  standard_part string [not null]
+  fr_id string(16) [not null, note: 'FR 1 .. FR 7']
+  base_number string(16) [note: 'Shared requirement number e.g. 1.1, 3.14']
+  clause string(32)
+  component_type string [not null]
+  is_enhancement bool [not null, default: `false`]
+  re_number smallint
+  sl1_requirement string(128)
+  sl2_requirement string(128)
+  sl3_requirement string(128)
+  sl4_requirement string(128)
+  is_paraphrased bool [not null, default: `true`]
+
+  indexes {
+    (standard_part, fr_id) [name: 'idx_iec_part_fr']
+    base_number [name: 'idx_iec_base_num']
+  }
+  Note: 'Paraphrased IEC 62443-3-3 (System) and IEC 62443-4-2 (Component) FRs, requirements, enhancements, and SL1-SL4 vectors.'
+}
+
+Table nist80053_controls {
+  node_id string(255) [pk, not null]
+  control_id string(32) [not null, unique]
+  control_family string(64)
+  revision string(32) [not null, default: `'Rev 5'`]
+  Note: 'NIST SP 800-53 Rev 5 control nodes bridging ATT&CK (CTID), OpenCRE, and IEC 62443 (NIST SP 800-82).'
+}
+
+Table opencre_items {
+  node_id string(255) [pk, not null]
+  cre_id string(64) [not null, unique]
+  tags text
+  Note: 'OWASP OpenCRE Common Requirement Enumeration hub nodes (CC0-1.0).'
+}
+
+Table stride_lm_categories {
+  node_id string(255) [pk, not null]
+  stride_code string [not null, unique]
+  negated_property string(128) [not null]
+  Note: 'The 7 STRIDE-LM threat modeling categories (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege, Lateral Movement).'
+}
+
+Ref: asvs_requirements.node_id - graph_nodes.canonical_id
+Ref: attack_entities.node_id - graph_nodes.canonical_id
+Ref: capec_patterns.node_id - graph_nodes.canonical_id
+Ref: cwe_weaknesses.node_id - graph_nodes.canonical_id
+Ref: d3fend_entities.node_id - graph_nodes.canonical_id
+Ref: graph_edges.source_node_id > graph_nodes.canonical_id
+Ref: graph_edges.target_node_id > graph_nodes.canonical_id
+Ref: emb3d_entities.node_id - graph_nodes.canonical_id
+Ref: iec62443_requirements.node_id - graph_nodes.canonical_id
+Ref: nist80053_controls.node_id - graph_nodes.canonical_id
+Ref: graph_nodes.framework_id > frameworks.id
+Ref: opencre_items.node_id - graph_nodes.canonical_id
+Ref: stride_lm_categories.node_id - graph_nodes.canonical_id

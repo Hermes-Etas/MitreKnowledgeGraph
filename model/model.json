@@ -1,0 +1,1381 @@
+{
+  "schemaVersion": "1.0",
+  "modelVersion": "0.1.0",
+  "name": "mitre-knowledge-graph",
+  "defaultDialect": "postgres",
+  "schemas": [
+    "public"
+  ],
+  "schemaDefs": {
+    "public": {
+      "name": "public",
+      "boundary": "PostgreSQL 16 Knowledge Graph Database",
+      "version": "1.0.0",
+      "exposedVia": "NocoDB REST/UI + PostgreSQL SQL",
+      "notes": "Hybrid supertype/subtype knowledge graph uniting MITRE ATT\u0026CK, D3FEND, EMB3D, OWASP ASVS, CWE, CAPEC, OpenCRE, NIST SP 800-53, STRIDE-LM, and paraphrased IEC 62443-3-3 \u0026 62443-4-2."
+    }
+  },
+  "enums": {
+    "enum_asvs_version": {
+      "id": "enum_asvs_version",
+      "schema": "public",
+      "name": "asvs_version",
+      "values": [
+        "5.0.0",
+        "4.0.3"
+      ],
+      "notes": "OWASP ASVS specification version"
+    },
+    "enum_attack_domain": {
+      "id": "enum_attack_domain",
+      "schema": "public",
+      "name": "attack_domain",
+      "values": [
+        "enterprise",
+        "ics",
+        "mobile"
+      ],
+      "notes": "MITRE ATT\u0026CK technology matrix domain"
+    },
+    "enum_confidence_level": {
+      "id": "enum_confidence_level",
+      "schema": "public",
+      "name": "confidence_level",
+      "values": [
+        "high",
+        "medium",
+        "inferred"
+      ],
+      "notes": "Provenance confidence tier for knowledge-graph edges"
+    },
+    "enum_d3fend_kind": {
+      "id": "enum_d3fend_kind",
+      "schema": "public",
+      "name": "d3fend_kind",
+      "values": [
+        "defensive_tactic",
+        "defensive_technique",
+        "digital_artifact"
+      ],
+      "notes": "MITRE D3FEND ontology entity kind"
+    },
+    "enum_emb3d_kind": {
+      "id": "enum_emb3d_kind",
+      "schema": "public",
+      "name": "emb3d_kind",
+      "values": [
+        "embedded_property",
+        "embedded_threat",
+        "embedded_mitigation"
+      ],
+      "notes": "MITRE EMB3D entity kind"
+    },
+    "enum_framework_id": {
+      "id": "enum_framework_id",
+      "schema": "public",
+      "name": "framework_id",
+      "values": [
+        "mitre_attack",
+        "mitre_d3fend",
+        "mitre_emb3d",
+        "owasp_asvs",
+        "iec_62443_3_3",
+        "iec_62443_4_2",
+        "mitre_cwe",
+        "mitre_capec",
+        "owasp_opencre",
+        "nist_800_53",
+        "stride_lm"
+      ],
+      "notes": "Canonical framework identifiers across primary and bridge datasets"
+    },
+    "enum_iec_component_type": {
+      "id": "enum_iec_component_type",
+      "schema": "public",
+      "name": "iec_component_type",
+      "values": [
+        "system",
+        "common",
+        "software_application",
+        "embedded_device",
+        "host_device",
+        "network_device"
+      ],
+      "notes": "IEC 62443 target scope (system SR vs component CR/SAR/EDR/HDR/NDR)"
+    },
+    "enum_iec_standard_part": {
+      "id": "enum_iec_standard_part",
+      "schema": "public",
+      "name": "iec_standard_part",
+      "values": [
+        "3-3",
+        "4-2"
+      ],
+      "notes": "IEC 62443 part identifier"
+    },
+    "enum_stride_lm_code": {
+      "id": "enum_stride_lm_code",
+      "schema": "public",
+      "name": "stride_lm_code",
+      "values": [
+        "S",
+        "T",
+        "R",
+        "I",
+        "D",
+        "E",
+        "LM"
+      ],
+      "notes": "STRIDE-LM threat category code"
+    }
+  },
+  "tables": {
+    "tbl_asvs_requirements": {
+      "id": "tbl_asvs_requirements",
+      "schema": "public",
+      "name": "asvs_requirements",
+      "notes": "OWASP ASVS v5.0.0 and v4.0.3 verification requirements with L1-L3 flags.",
+      "columns": [
+        {
+          "name": "node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "asvs_version",
+          "type": "string",
+          "enum": "asvs_version",
+          "nullable": false
+        },
+        {
+          "name": "chapter_id",
+          "type": "string",
+          "length": 16,
+          "nullable": false
+        },
+        {
+          "name": "section_id",
+          "type": "string",
+          "length": 32,
+          "nullable": false
+        },
+        {
+          "name": "req_id",
+          "type": "string",
+          "length": 32,
+          "nullable": false
+        },
+        {
+          "name": "level_1",
+          "type": "bool",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "level_2",
+          "type": "bool",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "level_3",
+          "type": "bool",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "nist_800_63_ref",
+          "type": "string",
+          "length": 128,
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "id": "idx_asvs_ver_chapter",
+          "name": "idx_asvs_ver_chapter",
+          "columns": [
+            "asvs_version",
+            "chapter_id"
+          ]
+        }
+      ]
+    },
+    "tbl_attack_entities": {
+      "id": "tbl_attack_entities",
+      "schema": "public",
+      "name": "attack_entities",
+      "notes": "MITRE ATT\u0026CK Enterprise, ICS, and Mobile specific attributes (1:1 with graph_nodes).",
+      "columns": [
+        {
+          "name": "node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "attack_domain",
+          "type": "string",
+          "enum": "attack_domain",
+          "nullable": false
+        },
+        {
+          "name": "stix_id",
+          "type": "string",
+          "length": 128,
+          "nullable": true
+        },
+        {
+          "name": "stix_type",
+          "type": "string",
+          "length": 64,
+          "nullable": true
+        },
+        {
+          "name": "platforms",
+          "type": "text",
+          "nullable": true,
+          "notes": "Comma-separated platforms"
+        },
+        {
+          "name": "tactics",
+          "type": "text",
+          "nullable": true,
+          "notes": "Comma-separated kill chain phase shortnames"
+        },
+        {
+          "name": "detection_guidance",
+          "type": "text",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "id": "idx_attack_domain",
+          "name": "idx_attack_domain",
+          "columns": [
+            "attack_domain"
+          ]
+        }
+      ]
+    },
+    "tbl_capec_patterns": {
+      "id": "tbl_capec_patterns",
+      "schema": "public",
+      "name": "capec_patterns",
+      "notes": "MITRE CAPEC attack patterns bridging CWE weaknesses and MITRE ATT\u0026CK techniques.",
+      "columns": [
+        {
+          "name": "node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "capec_id",
+          "type": "string",
+          "length": 32,
+          "nullable": false,
+          "unique": true
+        },
+        {
+          "name": "abstraction",
+          "type": "string",
+          "length": 64,
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "length": 64,
+          "nullable": true
+        },
+        {
+          "name": "likelihood",
+          "type": "string",
+          "length": 32,
+          "nullable": true
+        },
+        {
+          "name": "typical_severity",
+          "type": "string",
+          "length": 32,
+          "nullable": true
+        }
+      ]
+    },
+    "tbl_cwe_weaknesses": {
+      "id": "tbl_cwe_weaknesses",
+      "schema": "public",
+      "name": "cwe_weaknesses",
+      "notes": "MITRE CWE weakness nodes acting as a bridge between EMB3D, ASVS, CAPEC, OpenCRE, and STRIDE-LM.",
+      "columns": [
+        {
+          "name": "node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "cwe_id",
+          "type": "string",
+          "length": 32,
+          "nullable": false,
+          "unique": true
+        },
+        {
+          "name": "abstraction",
+          "type": "string",
+          "length": 64,
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "length": 64,
+          "nullable": true
+        },
+        {
+          "name": "is_ics_ot_view_1358",
+          "type": "bool",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "consequence_scopes",
+          "type": "text",
+          "nullable": true,
+          "notes": "Comma-separated CIA/Auth/Access scopes"
+        }
+      ]
+    },
+    "tbl_d3fend_entities": {
+      "id": "tbl_d3fend_entities",
+      "schema": "public",
+      "name": "d3fend_entities",
+      "notes": "MITRE D3FEND defensive tactics, defensive techniques, and digital artifacts (1:1 with graph_nodes).",
+      "columns": [
+        {
+          "name": "node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "d3fend_kind",
+          "type": "string",
+          "enum": "d3fend_kind",
+          "nullable": false
+        },
+        {
+          "name": "ontology_class",
+          "type": "string",
+          "length": 255,
+          "nullable": true
+        }
+      ]
+    },
+    "tbl_emb3d_entities": {
+      "id": "tbl_emb3d_entities",
+      "schema": "public",
+      "name": "emb3d_entities",
+      "notes": "MITRE EMB3D embedded device properties (PID), threats (TID), and tiered mitigations (MID).",
+      "columns": [
+        {
+          "name": "node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "emb3d_kind",
+          "type": "string",
+          "enum": "emb3d_kind",
+          "nullable": false
+        },
+        {
+          "name": "category",
+          "type": "string",
+          "length": 64,
+          "nullable": true
+        },
+        {
+          "name": "maturity_tier",
+          "type": "string",
+          "length": 64,
+          "nullable": true,
+          "notes": "foundational / intermediate / leading or threat maturity"
+        },
+        {
+          "name": "is_subproperty",
+          "type": "bool",
+          "nullable": false,
+          "default": "false"
+        }
+      ]
+    },
+    "tbl_frameworks": {
+      "id": "tbl_frameworks",
+      "schema": "public",
+      "name": "frameworks",
+      "notes": "Registry of all 11 cybersecurity frameworks and taxonomies represented in the knowledge graph.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "enum": "framework_id",
+          "nullable": false,
+          "primaryKey": true,
+          "notes": "Canonical framework key"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "length": 160,
+          "nullable": false,
+          "notes": "Display name"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "length": 64,
+          "nullable": true,
+          "notes": "Pinned upstream version"
+        },
+        {
+          "name": "role",
+          "type": "string",
+          "length": 64,
+          "nullable": false,
+          "notes": "primary or bridge"
+        },
+        {
+          "name": "license",
+          "type": "string",
+          "length": 160,
+          "nullable": true
+        },
+        {
+          "name": "repository_url",
+          "type": "string",
+          "length": 512,
+          "nullable": true
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    "tbl_graph_edges": {
+      "id": "tbl_graph_edges",
+      "schema": "public",
+      "name": "graph_edges",
+      "notes": "Directed, provenance-tagged relationships uniting threats, weaknesses, defenses, and compliance targets.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "primaryKey": true,
+          "identity": true
+        },
+        {
+          "name": "source_node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "notes": "FK to graph_nodes.canonical_id"
+        },
+        {
+          "name": "target_node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "notes": "FK to graph_nodes.canonical_id"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string",
+          "length": 64,
+          "nullable": false,
+          "notes": "e.g. mitigates, defends_against, maps_to_compliance, maps_to_stride_lm"
+        },
+        {
+          "name": "provenance",
+          "type": "string",
+          "length": 64,
+          "nullable": false,
+          "notes": "e.g. official_stix, official_ontology, opencre_api, ctid_mapping"
+        },
+        {
+          "name": "confidence",
+          "type": "string",
+          "enum": "confidence_level",
+          "nullable": false,
+          "default": "'high'"
+        },
+        {
+          "name": "source_dataset",
+          "type": "string",
+          "length": 128,
+          "nullable": false
+        },
+        {
+          "name": "metadata_json",
+          "type": "json",
+          "nullable": true
+        }
+      ],
+      "indexes": [
+        {
+          "id": "uq_graph_edges_quad",
+          "name": "uq_graph_edges_quad",
+          "columns": [
+            "source_node_id",
+            "target_node_id",
+            "relationship_type",
+            "provenance"
+          ],
+          "unique": true
+        },
+        {
+          "id": "idx_graph_edges_source",
+          "name": "idx_graph_edges_source",
+          "columns": [
+            "source_node_id"
+          ]
+        },
+        {
+          "id": "idx_graph_edges_target",
+          "name": "idx_graph_edges_target",
+          "columns": [
+            "target_node_id"
+          ]
+        },
+        {
+          "id": "idx_graph_edges_rel_type",
+          "name": "idx_graph_edges_rel_type",
+          "columns": [
+            "relationship_type"
+          ]
+        }
+      ]
+    },
+    "tbl_graph_nodes": {
+      "id": "tbl_graph_nodes",
+      "schema": "public",
+      "name": "graph_nodes",
+      "notes": "Supertype node table holding every canonical entity across all 11 frameworks for unified graph traversal and NocoDB linking.",
+      "columns": [
+        {
+          "name": "canonical_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true,
+          "notes": "Deterministic global ID, e.g. attack:enterprise:T1059.001"
+        },
+        {
+          "name": "framework_id",
+          "type": "string",
+          "enum": "framework_id",
+          "nullable": false,
+          "notes": "Owning framework"
+        },
+        {
+          "name": "entity_type",
+          "type": "string",
+          "length": 64,
+          "nullable": false,
+          "notes": "Normalized entity type"
+        },
+        {
+          "name": "external_id",
+          "type": "string",
+          "length": 128,
+          "nullable": false,
+          "notes": "Official upstream identifier, e.g. T1059.001, D3-PSA, SR 1.1"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "length": 512,
+          "nullable": false,
+          "notes": "Human-readable title"
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true,
+          "notes": "Description (paraphrased for IEC 62443)"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "length": 64,
+          "nullable": true
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "length": 64,
+          "nullable": true,
+          "notes": "Sub-domain or standard version"
+        },
+        {
+          "name": "is_deprecated",
+          "type": "bool",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "is_revoked",
+          "type": "bool",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "reference_url",
+          "type": "string",
+          "length": 1024,
+          "nullable": true
+        },
+        {
+          "name": "metadata_json",
+          "type": "json",
+          "nullable": true,
+          "notes": "Raw framework-specific extension attributes"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "idx_graph_nodes_framework",
+          "name": "idx_graph_nodes_framework",
+          "columns": [
+            "framework_id"
+          ]
+        },
+        {
+          "id": "idx_graph_nodes_type",
+          "name": "idx_graph_nodes_type",
+          "columns": [
+            "entity_type"
+          ]
+        },
+        {
+          "id": "idx_graph_nodes_ext_id",
+          "name": "idx_graph_nodes_ext_id",
+          "columns": [
+            "external_id"
+          ]
+        }
+      ]
+    },
+    "tbl_iec62443_requirements": {
+      "id": "tbl_iec62443_requirements",
+      "schema": "public",
+      "name": "iec62443_requirements",
+      "notes": "Paraphrased IEC 62443-3-3 (System) and IEC 62443-4-2 (Component) FRs, requirements, enhancements, and SL1-SL4 vectors.",
+      "columns": [
+        {
+          "name": "node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "standard_part",
+          "type": "string",
+          "enum": "iec_standard_part",
+          "nullable": false
+        },
+        {
+          "name": "fr_id",
+          "type": "string",
+          "length": 16,
+          "nullable": false,
+          "notes": "FR 1 .. FR 7"
+        },
+        {
+          "name": "base_number",
+          "type": "string",
+          "length": 16,
+          "nullable": true,
+          "notes": "Shared requirement number e.g. 1.1, 3.14"
+        },
+        {
+          "name": "clause",
+          "type": "string",
+          "length": 32,
+          "nullable": true
+        },
+        {
+          "name": "component_type",
+          "type": "string",
+          "enum": "iec_component_type",
+          "nullable": false
+        },
+        {
+          "name": "is_enhancement",
+          "type": "bool",
+          "nullable": false,
+          "default": "false"
+        },
+        {
+          "name": "re_number",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "name": "sl1_requirement",
+          "type": "string",
+          "length": 128,
+          "nullable": true
+        },
+        {
+          "name": "sl2_requirement",
+          "type": "string",
+          "length": 128,
+          "nullable": true
+        },
+        {
+          "name": "sl3_requirement",
+          "type": "string",
+          "length": 128,
+          "nullable": true
+        },
+        {
+          "name": "sl4_requirement",
+          "type": "string",
+          "length": 128,
+          "nullable": true
+        },
+        {
+          "name": "is_paraphrased",
+          "type": "bool",
+          "nullable": false,
+          "default": "true"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "idx_iec_part_fr",
+          "name": "idx_iec_part_fr",
+          "columns": [
+            "standard_part",
+            "fr_id"
+          ]
+        },
+        {
+          "id": "idx_iec_base_num",
+          "name": "idx_iec_base_num",
+          "columns": [
+            "base_number"
+          ]
+        }
+      ]
+    },
+    "tbl_nist80053_controls": {
+      "id": "tbl_nist80053_controls",
+      "schema": "public",
+      "name": "nist80053_controls",
+      "notes": "NIST SP 800-53 Rev 5 control nodes bridging ATT\u0026CK (CTID), OpenCRE, and IEC 62443 (NIST SP 800-82).",
+      "columns": [
+        {
+          "name": "node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "control_id",
+          "type": "string",
+          "length": 32,
+          "nullable": false,
+          "unique": true
+        },
+        {
+          "name": "control_family",
+          "type": "string",
+          "length": 64,
+          "nullable": true
+        },
+        {
+          "name": "revision",
+          "type": "string",
+          "length": 32,
+          "nullable": false,
+          "default": "'Rev 5'"
+        }
+      ]
+    },
+    "tbl_opencre_items": {
+      "id": "tbl_opencre_items",
+      "schema": "public",
+      "name": "opencre_items",
+      "notes": "OWASP OpenCRE Common Requirement Enumeration hub nodes (CC0-1.0).",
+      "columns": [
+        {
+          "name": "node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "cre_id",
+          "type": "string",
+          "length": 64,
+          "nullable": false,
+          "unique": true
+        },
+        {
+          "name": "tags",
+          "type": "text",
+          "nullable": true
+        }
+      ]
+    },
+    "tbl_stride_lm_categories": {
+      "id": "tbl_stride_lm_categories",
+      "schema": "public",
+      "name": "stride_lm_categories",
+      "notes": "The 7 STRIDE-LM threat modeling categories (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege, Lateral Movement).",
+      "columns": [
+        {
+          "name": "node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "stride_code",
+          "type": "string",
+          "enum": "stride_lm_code",
+          "nullable": false,
+          "unique": true
+        },
+        {
+          "name": "negated_property",
+          "type": "string",
+          "length": 128,
+          "nullable": false
+        }
+      ]
+    }
+  },
+  "views": {
+    "view_asvs_version_crosswalk": {
+      "id": "view_asvs_version_crosswalk",
+      "schema": "public",
+      "name": "v_asvs_version_crosswalk",
+      "notes": "Cross-version traceability linking OWASP ASVS v5.0.0 requirements to v4.0.3 predecessors and linked CWE / OpenCRE nodes.",
+      "columns": [
+        {
+          "name": "asvs_5_id",
+          "type": "string"
+        },
+        {
+          "name": "asvs_5_chapter",
+          "type": "string"
+        },
+        {
+          "name": "asvs_5_description",
+          "type": "text"
+        },
+        {
+          "name": "asvs_4_id",
+          "type": "string"
+        },
+        {
+          "name": "asvs_4_description",
+          "type": "text"
+        }
+      ],
+      "sql": {
+        "postgres": "SELECT n5.external_id AS asvs_5_id, r5.chapter_id AS asvs_5_chapter, n5.description AS asvs_5_description, n4.external_id AS asvs_4_id, n4.description AS asvs_4_description FROM public.asvs_requirements r5 JOIN public.graph_nodes n5 ON n5.canonical_id = r5.node_id LEFT JOIN public.graph_edges e ON e.source_node_id = n5.canonical_id AND e.relationship_type = 'supersedes_version' LEFT JOIN public.graph_nodes n4 ON n4.canonical_id = e.target_node_id WHERE r5.asvs_version = '5.0.0';"
+      }
+    },
+    "view_attack_defenses": {
+      "id": "view_attack_defenses",
+      "schema": "public",
+      "name": "v_attack_defenses",
+      "notes": "Maps MITRE ATT\u0026CK techniques to D3FEND defenses, ATT\u0026CK mitigations, NIST 800-53 controls, and IEC 62443 SRs.",
+      "columns": [
+        {
+          "name": "attack_domain",
+          "type": "string"
+        },
+        {
+          "name": "attack_id",
+          "type": "string"
+        },
+        {
+          "name": "attack_name",
+          "type": "string"
+        },
+        {
+          "name": "defense_framework",
+          "type": "string"
+        },
+        {
+          "name": "defense_id",
+          "type": "string"
+        },
+        {
+          "name": "defense_name",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "provenance",
+          "type": "string"
+        }
+      ],
+      "sql": {
+        "postgres": "SELECT t.domain AS attack_domain, t.external_id AS attack_id, t.name AS attack_name, s.framework_id::text AS defense_framework, s.external_id AS defense_id, s.name AS defense_name, e.relationship_type, e.provenance FROM public.graph_edges e JOIN public.graph_nodes s ON s.canonical_id = e.source_node_id JOIN public.graph_nodes t ON t.canonical_id = e.target_node_id WHERE t.framework_id = 'mitre_attack' AND t.entity_type IN ('technique', 'sub_technique') AND e.relationship_type IN ('defends_against', 'mitigates');"
+      }
+    },
+    "view_graph_edges_enriched": {
+      "id": "view_graph_edges_enriched",
+      "schema": "public",
+      "name": "v_graph_edges_enriched",
+      "notes": "Human-readable edge explorer joining source and target node names, frameworks, and external IDs for NocoDB.",
+      "columns": [
+        {
+          "name": "edge_id",
+          "type": "bigint"
+        },
+        {
+          "name": "source_framework",
+          "type": "string"
+        },
+        {
+          "name": "source_external_id",
+          "type": "string"
+        },
+        {
+          "name": "source_name",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "target_framework",
+          "type": "string"
+        },
+        {
+          "name": "target_external_id",
+          "type": "string"
+        },
+        {
+          "name": "target_name",
+          "type": "string"
+        },
+        {
+          "name": "provenance",
+          "type": "string"
+        },
+        {
+          "name": "confidence",
+          "type": "string"
+        }
+      ],
+      "sql": {
+        "postgres": "SELECT e.id AS edge_id, s.framework_id::text AS source_framework, s.external_id AS source_external_id, s.name AS source_name, e.relationship_type, t.framework_id::text AS target_framework, t.external_id AS target_external_id, t.name AS target_name, e.provenance, e.confidence::text AS confidence FROM public.graph_edges e JOIN public.graph_nodes s ON s.canonical_id = e.source_node_id JOIN public.graph_nodes t ON t.canonical_id = e.target_node_id;"
+      }
+    },
+    "view_iec62443_traceability": {
+      "id": "view_iec62443_traceability",
+      "schema": "public",
+      "name": "v_iec62443_traceability",
+      "notes": "Compliance traceability connecting IEC 62443-3-3 \u0026 4-2 requirements to EMB3D mitigations, ATT\u0026CK ICS techniques, NIST 800-53 controls, and STRIDE-LM.",
+      "columns": [
+        {
+          "name": "standard_part",
+          "type": "string"
+        },
+        {
+          "name": "fr_id",
+          "type": "string"
+        },
+        {
+          "name": "iec_id",
+          "type": "string"
+        },
+        {
+          "name": "iec_title",
+          "type": "string"
+        },
+        {
+          "name": "related_framework",
+          "type": "string"
+        },
+        {
+          "name": "related_id",
+          "type": "string"
+        },
+        {
+          "name": "related_name",
+          "type": "string"
+        },
+        {
+          "name": "relationship_type",
+          "type": "string"
+        },
+        {
+          "name": "provenance",
+          "type": "string"
+        }
+      ],
+      "sql": {
+        "postgres": "SELECT r.standard_part::text AS standard_part, r.fr_id, n.external_id AS iec_id, n.name AS iec_title, other.framework_id::text AS related_framework, other.external_id AS related_id, other.name AS related_name, e.relationship_type, e.provenance FROM public.iec62443_requirements r JOIN public.graph_nodes n ON n.canonical_id = r.node_id JOIN public.graph_edges e ON (e.source_node_id = n.canonical_id OR e.target_node_id = n.canonical_id) JOIN public.graph_nodes other ON other.canonical_id = CASE   WHEN e.source_node_id = n.canonical_id THEN e.target_node_id ELSE e.source_node_id END WHERE other.framework_id NOT IN ('iec_62443_3_3', 'iec_62443_4_2');"
+      }
+    },
+    "view_stride_lm_threat_matrix": {
+      "id": "view_stride_lm_threat_matrix",
+      "schema": "public",
+      "name": "v_stride_lm_threat_matrix",
+      "notes": "Unified STRIDE-LM view showing all mapped ATT\u0026CK, EMB3D, CWE, ASVS, and IEC 62443 entities per threat category.",
+      "columns": [
+        {
+          "name": "stride_code",
+          "type": "string"
+        },
+        {
+          "name": "stride_name",
+          "type": "string"
+        },
+        {
+          "name": "entity_framework",
+          "type": "string"
+        },
+        {
+          "name": "entity_type",
+          "type": "string"
+        },
+        {
+          "name": "external_id",
+          "type": "string"
+        },
+        {
+          "name": "entity_name",
+          "type": "string"
+        },
+        {
+          "name": "provenance",
+          "type": "string"
+        },
+        {
+          "name": "confidence",
+          "type": "string"
+        }
+      ],
+      "sql": {
+        "postgres": "SELECT st.external_id AS stride_code, st.name AS stride_name, src.framework_id::text AS entity_framework, src.entity_type, src.external_id, src.name AS entity_name, e.provenance, e.confidence::text AS confidence FROM public.graph_edges e JOIN public.graph_nodes src ON src.canonical_id = e.source_node_id JOIN public.graph_nodes st ON st.canonical_id = e.target_node_id WHERE e.relationship_type = 'maps_to_stride_lm' AND st.framework_id = 'stride_lm';"
+      }
+    }
+  },
+  "procedures": {},
+  "externalSystems": {
+    "ext_mitre_feeds": {
+      "id": "ext_mitre_feeds",
+      "name": "MITRE STIX \u0026 Ontology Feeds",
+      "kind": "upstream_data_source",
+      "protocol": "HTTPS / STIX 2.1 / JSON-LD / XML",
+      "baseUrl": "https://github.com/mitre-attack/attack-stix-data",
+      "authType": "none",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/enterprise-attack-20.1.json",
+          "direction": "inbound",
+          "targetEntity": "tbl_attack_entities"
+        },
+        {
+          "method": "GET",
+          "path": "/ontologies/d3fend/1.6.0/d3fend-full-mappings.json",
+          "direction": "inbound",
+          "targetEntity": "tbl_d3fend_entities"
+        },
+        {
+          "method": "GET",
+          "path": "/assets/emb3d-stix-2.1.json",
+          "direction": "inbound",
+          "targetEntity": "tbl_emb3d_entities"
+        }
+      ]
+    },
+    "ext_nocodb": {
+      "id": "ext_nocodb",
+      "name": "NocoDB Exploration Service",
+      "kind": "ui_and_api_consumer",
+      "protocol": "PostgreSQL / REST",
+      "baseUrl": "http://nocodb:8080",
+      "authType": "bearer_token",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/api/v2/tables/graph_nodes/records",
+          "direction": "outbound",
+          "targetEntity": "tbl_graph_nodes"
+        },
+        {
+          "method": "GET",
+          "path": "/api/v2/tables/v_iec62443_traceability/records",
+          "direction": "outbound",
+          "targetEntity": "view_iec62443_traceability"
+        }
+      ]
+    },
+    "ext_owasp_opencre": {
+      "id": "ext_owasp_opencre",
+      "name": "OWASP ASVS \u0026 OpenCRE API",
+      "kind": "upstream_data_source",
+      "protocol": "HTTPS / REST JSON",
+      "baseUrl": "https://www.opencre.org/rest/v1",
+      "authType": "none",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/standard/ASVS",
+          "direction": "inbound",
+          "targetEntity": "tbl_opencre_items"
+        },
+        {
+          "method": "GET",
+          "path": "/standard/CWE",
+          "direction": "inbound",
+          "targetEntity": "tbl_cwe_weaknesses"
+        }
+      ]
+    }
+  },
+  "relationships": {
+    "rel_asvs_node": {
+      "id": "rel_asvs_node",
+      "kind": "fk",
+      "name": "rel_asvs_node",
+      "fromEntity": "tbl_asvs_requirements",
+      "fromColumns": [
+        "node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_attack_node": {
+      "id": "rel_attack_node",
+      "kind": "fk",
+      "name": "rel_attack_node",
+      "fromEntity": "tbl_attack_entities",
+      "fromColumns": [
+        "node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_capec_node": {
+      "id": "rel_capec_node",
+      "kind": "fk",
+      "name": "rel_capec_node",
+      "fromEntity": "tbl_capec_patterns",
+      "fromColumns": [
+        "node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_cwe_node": {
+      "id": "rel_cwe_node",
+      "kind": "fk",
+      "name": "rel_cwe_node",
+      "fromEntity": "tbl_cwe_weaknesses",
+      "fromColumns": [
+        "node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_d3fend_node": {
+      "id": "rel_d3fend_node",
+      "kind": "fk",
+      "name": "rel_d3fend_node",
+      "fromEntity": "tbl_d3fend_entities",
+      "fromColumns": [
+        "node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_edges_source": {
+      "id": "rel_edges_source",
+      "kind": "fk",
+      "name": "rel_edges_source",
+      "fromEntity": "tbl_graph_edges",
+      "fromColumns": [
+        "source_node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "N:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_edges_target": {
+      "id": "rel_edges_target",
+      "kind": "fk",
+      "name": "rel_edges_target",
+      "fromEntity": "tbl_graph_edges",
+      "fromColumns": [
+        "target_node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "N:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_emb3d_node": {
+      "id": "rel_emb3d_node",
+      "kind": "fk",
+      "name": "rel_emb3d_node",
+      "fromEntity": "tbl_emb3d_entities",
+      "fromColumns": [
+        "node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_iec_node": {
+      "id": "rel_iec_node",
+      "kind": "fk",
+      "name": "rel_iec_node",
+      "fromEntity": "tbl_iec62443_requirements",
+      "fromColumns": [
+        "node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_nist_node": {
+      "id": "rel_nist_node",
+      "kind": "fk",
+      "name": "rel_nist_node",
+      "fromEntity": "tbl_nist80053_controls",
+      "fromColumns": [
+        "node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_nodes_framework": {
+      "id": "rel_nodes_framework",
+      "kind": "fk",
+      "name": "rel_nodes_framework",
+      "fromEntity": "tbl_graph_nodes",
+      "fromColumns": [
+        "framework_id"
+      ],
+      "toEntity": "tbl_frameworks",
+      "toColumns": [
+        "id"
+      ],
+      "cardinality": "N:1",
+      "onDelete": "RESTRICT",
+      "onUpdate": "CASCADE"
+    },
+    "rel_opencre_node": {
+      "id": "rel_opencre_node",
+      "kind": "fk",
+      "name": "rel_opencre_node",
+      "fromEntity": "tbl_opencre_items",
+      "fromColumns": [
+        "node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_stride_node": {
+      "id": "rel_stride_node",
+      "kind": "fk",
+      "name": "rel_stride_node",
+      "fromEntity": "tbl_stride_lm_categories",
+      "fromColumns": [
+        "node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    }
+  }
+}

@@ -1,0 +1,246 @@
+@startuml
+title mitre-knowledge-graph (v0.1.0 — postgres)
+hide circle
+skinparam linetype ortho
+skinparam class {
+  BackgroundColor #1E2430
+  BorderColor #4B6B9A
+  FontColor #E6EDF3
+}
+
+entity "public.asvs_requirements" as tbl_asvs_requirements {
+  * node_id : string <<PK>>
+  --
+  * asvs_version : string
+  * chapter_id : string
+  * section_id : string
+  * req_id : string
+  * level_1 : bool
+  * level_2 : bool
+  * level_3 : bool
+    nist_800_63_ref : string
+}
+
+entity "public.attack_entities" as tbl_attack_entities {
+  * node_id : string <<PK>>
+  --
+  * attack_domain : string
+    stix_id : string
+    stix_type : string
+    platforms : text
+    tactics : text
+    detection_guidance : text
+}
+
+entity "public.capec_patterns" as tbl_capec_patterns {
+  * node_id : string <<PK>>
+  --
+  * capec_id : string
+    abstraction : string
+    status : string
+    likelihood : string
+    typical_severity : string
+}
+
+entity "public.cwe_weaknesses" as tbl_cwe_weaknesses {
+  * node_id : string <<PK>>
+  --
+  * cwe_id : string
+    abstraction : string
+    status : string
+  * is_ics_ot_view_1358 : bool
+    consequence_scopes : text
+}
+
+entity "public.d3fend_entities" as tbl_d3fend_entities {
+  * node_id : string <<PK>>
+  --
+  * d3fend_kind : string
+    ontology_class : string
+}
+
+entity "public.emb3d_entities" as tbl_emb3d_entities {
+  * node_id : string <<PK>>
+  --
+  * emb3d_kind : string
+    category : string
+    maturity_tier : string
+  * is_subproperty : bool
+}
+
+entity "public.frameworks" as tbl_frameworks {
+  * id : string <<PK>>
+  --
+  * name : string
+    version : string
+  * role : string
+    license : string
+    repository_url : string
+    description : text
+}
+
+entity "public.graph_edges" as tbl_graph_edges {
+  * id : bigint <<PK>>
+  --
+  * source_node_id : string
+  * target_node_id : string
+  * relationship_type : string
+  * provenance : string
+  * confidence : string
+  * source_dataset : string
+    metadata_json : json
+}
+
+entity "public.graph_nodes" as tbl_graph_nodes {
+  * canonical_id : string <<PK>>
+  --
+  * framework_id : string
+  * entity_type : string
+  * external_id : string
+  * name : string
+    description : text
+    version : string
+    domain : string
+  * is_deprecated : bool
+  * is_revoked : bool
+    reference_url : string
+    metadata_json : json
+}
+
+entity "public.iec62443_requirements" as tbl_iec62443_requirements {
+  * node_id : string <<PK>>
+  --
+  * standard_part : string
+  * fr_id : string
+    base_number : string
+    clause : string
+  * component_type : string
+  * is_enhancement : bool
+    re_number : smallint
+    sl1_requirement : string
+    sl2_requirement : string
+    sl3_requirement : string
+    sl4_requirement : string
+  * is_paraphrased : bool
+}
+
+entity "public.nist80053_controls" as tbl_nist80053_controls {
+  * node_id : string <<PK>>
+  --
+  * control_id : string
+    control_family : string
+  * revision : string
+}
+
+entity "public.opencre_items" as tbl_opencre_items {
+  * node_id : string <<PK>>
+  --
+  * cre_id : string
+    tags : text
+}
+
+entity "public.stride_lm_categories" as tbl_stride_lm_categories {
+  * node_id : string <<PK>>
+  --
+  * stride_code : string
+  * negated_property : string
+}
+
+class "v_asvs_version_crosswalk" as view_asvs_version_crosswalk <<view>> {
+  asvs_5_id : string
+  asvs_5_chapter : string
+  asvs_5_description : text
+  asvs_4_id : string
+  asvs_4_description : text
+}
+
+class "v_attack_defenses" as view_attack_defenses <<view>> {
+  attack_domain : string
+  attack_id : string
+  attack_name : string
+  defense_framework : string
+  defense_id : string
+  defense_name : string
+  relationship_type : string
+  provenance : string
+}
+
+class "v_graph_edges_enriched" as view_graph_edges_enriched <<view>> {
+  edge_id : bigint
+  source_framework : string
+  source_external_id : string
+  source_name : string
+  relationship_type : string
+  target_framework : string
+  target_external_id : string
+  target_name : string
+  provenance : string
+  confidence : string
+}
+
+class "v_iec62443_traceability" as view_iec62443_traceability <<view>> {
+  standard_part : string
+  fr_id : string
+  iec_id : string
+  iec_title : string
+  related_framework : string
+  related_id : string
+  related_name : string
+  relationship_type : string
+  provenance : string
+}
+
+class "v_stride_lm_threat_matrix" as view_stride_lm_threat_matrix <<view>> {
+  stride_code : string
+  stride_name : string
+  entity_framework : string
+  entity_type : string
+  external_id : string
+  entity_name : string
+  provenance : string
+  confidence : string
+}
+
+class "MITRE STIX & Ontology Feeds" as ext_mitre_feeds <<external:upstream_data_source>> {
+  protocol : HTTPS / STIX 2.1 / JSON-LD / XML
+  auth : none
+  baseUrl : https://github.com/mitre-attack/attack-stix-data
+  --
+  GET /enterprise-attack-20.1.json -> tbl_attack_entities
+  GET /ontologies/d3fend/1.6.0/d3fend-full-mappings.json -> tbl_d3fend_entities
+  GET /assets/emb3d-stix-2.1.json -> tbl_emb3d_entities
+}
+
+class "NocoDB Exploration Service" as ext_nocodb <<external:ui_and_api_consumer>> {
+  protocol : PostgreSQL / REST
+  auth : bearer_token
+  baseUrl : http://nocodb:8080
+  --
+  GET /api/v2/tables/graph_nodes/records -> tbl_graph_nodes
+  GET /api/v2/tables/v_iec62443_traceability/records -> view_iec62443_traceability
+}
+
+class "OWASP ASVS & OpenCRE API" as ext_owasp_opencre <<external:upstream_data_source>> {
+  protocol : HTTPS / REST JSON
+  auth : none
+  baseUrl : https://www.opencre.org/rest/v1
+  --
+  GET /standard/ASVS -> tbl_opencre_items
+  GET /standard/CWE -> tbl_cwe_weaknesses
+}
+
+
+tbl_asvs_requirements ||--|| tbl_graph_nodes : rel_asvs_node
+tbl_attack_entities ||--|| tbl_graph_nodes : rel_attack_node
+tbl_capec_patterns ||--|| tbl_graph_nodes : rel_capec_node
+tbl_cwe_weaknesses ||--|| tbl_graph_nodes : rel_cwe_node
+tbl_d3fend_entities ||--|| tbl_graph_nodes : rel_d3fend_node
+tbl_graph_edges }o--|| tbl_graph_nodes : rel_edges_source
+tbl_graph_edges }o--|| tbl_graph_nodes : rel_edges_target
+tbl_emb3d_entities ||--|| tbl_graph_nodes : rel_emb3d_node
+tbl_iec62443_requirements ||--|| tbl_graph_nodes : rel_iec_node
+tbl_nist80053_controls ||--|| tbl_graph_nodes : rel_nist_node
+tbl_graph_nodes }o--|| tbl_frameworks : rel_nodes_framework
+tbl_opencre_items ||--|| tbl_graph_nodes : rel_opencre_node
+tbl_stride_lm_categories ||--|| tbl_graph_nodes : rel_stride_node
+@enduml

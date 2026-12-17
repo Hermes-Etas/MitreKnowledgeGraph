@@ -1,0 +1,209 @@
+-- ER Model: mitre-knowledge-graph (v0.1.0)
+-- Target Dialect: postgres
+
+-- Schema public (boundary=PostgreSQL 16 Knowledge Graph Database, version=1.0.0, exposedVia=NocoDB REST/UI + PostgreSQL SQL)
+
+-- Enums
+CREATE TYPE "public"."asvs_version" AS ENUM ('5.0.0', '4.0.3');
+CREATE TYPE "public"."attack_domain" AS ENUM ('enterprise', 'ics', 'mobile');
+CREATE TYPE "public"."confidence_level" AS ENUM ('high', 'medium', 'inferred');
+CREATE TYPE "public"."d3fend_kind" AS ENUM ('defensive_tactic', 'defensive_technique', 'digital_artifact');
+CREATE TYPE "public"."emb3d_kind" AS ENUM ('embedded_property', 'embedded_threat', 'embedded_mitigation');
+CREATE TYPE "public"."framework_id" AS ENUM ('mitre_attack', 'mitre_d3fend', 'mitre_emb3d', 'owasp_asvs', 'iec_62443_3_3', 'iec_62443_4_2', 'mitre_cwe', 'mitre_capec', 'owasp_opencre', 'nist_800_53', 'stride_lm');
+CREATE TYPE "public"."iec_component_type" AS ENUM ('system', 'common', 'software_application', 'embedded_device', 'host_device', 'network_device');
+CREATE TYPE "public"."iec_standard_part" AS ENUM ('3-3', '4-2');
+CREATE TYPE "public"."stride_lm_code" AS ENUM ('S', 'T', 'R', 'I', 'D', 'E', 'LM');
+
+-- Registry of all 11 cybersecurity frameworks and taxonomies represented in the knowledge graph.
+CREATE TABLE "public"."frameworks" (
+  "id" "public"."framework_id" NOT NULL,
+  "name" VARCHAR(160) NOT NULL,
+  "version" VARCHAR(64) NULL,
+  "role" VARCHAR(64) NOT NULL,
+  "license" VARCHAR(160) NULL,
+  "repository_url" VARCHAR(512) NULL,
+  "description" TEXT NULL,
+  CONSTRAINT "pk_frameworks" PRIMARY KEY ("id")
+);
+
+-- Supertype node table holding every canonical entity across all 11 frameworks for unified graph traversal and NocoDB linking.
+CREATE TABLE "public"."graph_nodes" (
+  "canonical_id" VARCHAR(255) NOT NULL,
+  "framework_id" "public"."framework_id" NOT NULL,
+  "entity_type" VARCHAR(64) NOT NULL,
+  "external_id" VARCHAR(128) NOT NULL,
+  "name" VARCHAR(512) NOT NULL,
+  "description" TEXT NULL,
+  "version" VARCHAR(64) NULL,
+  "domain" VARCHAR(64) NULL,
+  "is_deprecated" BOOLEAN NOT NULL DEFAULT FALSE,
+  "is_revoked" BOOLEAN NOT NULL DEFAULT FALSE,
+  "reference_url" VARCHAR(1024) NULL,
+  "metadata_json" JSONB NULL,
+  CONSTRAINT "pk_graph_nodes" PRIMARY KEY ("canonical_id")
+);
+
+-- OWASP ASVS v5.0.0 and v4.0.3 verification requirements with L1-L3 flags.
+CREATE TABLE "public"."asvs_requirements" (
+  "node_id" VARCHAR(255) NOT NULL,
+  "asvs_version" "public"."asvs_version" NOT NULL,
+  "chapter_id" VARCHAR(16) NOT NULL,
+  "section_id" VARCHAR(32) NOT NULL,
+  "req_id" VARCHAR(32) NOT NULL,
+  "level_1" BOOLEAN NOT NULL DEFAULT FALSE,
+  "level_2" BOOLEAN NOT NULL DEFAULT FALSE,
+  "level_3" BOOLEAN NOT NULL DEFAULT FALSE,
+  "nist_800_63_ref" VARCHAR(128) NULL,
+  CONSTRAINT "pk_asvs_requirements" PRIMARY KEY ("node_id")
+);
+
+-- MITRE ATT&CK Enterprise, ICS, and Mobile specific attributes (1:1 with graph_nodes).
+CREATE TABLE "public"."attack_entities" (
+  "node_id" VARCHAR(255) NOT NULL,
+  "attack_domain" "public"."attack_domain" NOT NULL,
+  "stix_id" VARCHAR(128) NULL,
+  "stix_type" VARCHAR(64) NULL,
+  "platforms" TEXT NULL,
+  "tactics" TEXT NULL,
+  "detection_guidance" TEXT NULL,
+  CONSTRAINT "pk_attack_entities" PRIMARY KEY ("node_id")
+);
+
+-- MITRE CAPEC attack patterns bridging CWE weaknesses and MITRE ATT&CK techniques.
+CREATE TABLE "public"."capec_patterns" (
+  "node_id" VARCHAR(255) NOT NULL,
+  "capec_id" VARCHAR(32) NOT NULL UNIQUE,
+  "abstraction" VARCHAR(64) NULL,
+  "status" VARCHAR(64) NULL,
+  "likelihood" VARCHAR(32) NULL,
+  "typical_severity" VARCHAR(32) NULL,
+  CONSTRAINT "pk_capec_patterns" PRIMARY KEY ("node_id")
+);
+
+-- MITRE CWE weakness nodes acting as a bridge between EMB3D, ASVS, CAPEC, OpenCRE, and STRIDE-LM.
+CREATE TABLE "public"."cwe_weaknesses" (
+  "node_id" VARCHAR(255) NOT NULL,
+  "cwe_id" VARCHAR(32) NOT NULL UNIQUE,
+  "abstraction" VARCHAR(64) NULL,
+  "status" VARCHAR(64) NULL,
+  "is_ics_ot_view_1358" BOOLEAN NOT NULL DEFAULT FALSE,
+  "consequence_scopes" TEXT NULL,
+  CONSTRAINT "pk_cwe_weaknesses" PRIMARY KEY ("node_id")
+);
+
+-- MITRE D3FEND defensive tactics, defensive techniques, and digital artifacts (1:1 with graph_nodes).
+CREATE TABLE "public"."d3fend_entities" (
+  "node_id" VARCHAR(255) NOT NULL,
+  "d3fend_kind" "public"."d3fend_kind" NOT NULL,
+  "ontology_class" VARCHAR(255) NULL,
+  CONSTRAINT "pk_d3fend_entities" PRIMARY KEY ("node_id")
+);
+
+-- MITRE EMB3D embedded device properties (PID), threats (TID), and tiered mitigations (MID).
+CREATE TABLE "public"."emb3d_entities" (
+  "node_id" VARCHAR(255) NOT NULL,
+  "emb3d_kind" "public"."emb3d_kind" NOT NULL,
+  "category" VARCHAR(64) NULL,
+  "maturity_tier" VARCHAR(64) NULL,
+  "is_subproperty" BOOLEAN NOT NULL DEFAULT FALSE,
+  CONSTRAINT "pk_emb3d_entities" PRIMARY KEY ("node_id")
+);
+
+-- Directed, provenance-tagged relationships uniting threats, weaknesses, defenses, and compliance targets.
+CREATE TABLE "public"."graph_edges" (
+  "id" BIGINT GENERATED BY DEFAULT AS IDENTITY NOT NULL,
+  "source_node_id" VARCHAR(255) NOT NULL,
+  "target_node_id" VARCHAR(255) NOT NULL,
+  "relationship_type" VARCHAR(64) NOT NULL,
+  "provenance" VARCHAR(64) NOT NULL,
+  "confidence" "public"."confidence_level" NOT NULL DEFAULT 'high',
+  "source_dataset" VARCHAR(128) NOT NULL,
+  "metadata_json" JSONB NULL,
+  CONSTRAINT "pk_graph_edges" PRIMARY KEY ("id")
+);
+
+-- Paraphrased IEC 62443-3-3 (System) and IEC 62443-4-2 (Component) FRs, requirements, enhancements, and SL1-SL4 vectors.
+CREATE TABLE "public"."iec62443_requirements" (
+  "node_id" VARCHAR(255) NOT NULL,
+  "standard_part" "public"."iec_standard_part" NOT NULL,
+  "fr_id" VARCHAR(16) NOT NULL,
+  "base_number" VARCHAR(16) NULL,
+  "clause" VARCHAR(32) NULL,
+  "component_type" "public"."iec_component_type" NOT NULL,
+  "is_enhancement" BOOLEAN NOT NULL DEFAULT FALSE,
+  "re_number" SMALLINT NULL,
+  "sl1_requirement" VARCHAR(128) NULL,
+  "sl2_requirement" VARCHAR(128) NULL,
+  "sl3_requirement" VARCHAR(128) NULL,
+  "sl4_requirement" VARCHAR(128) NULL,
+  "is_paraphrased" BOOLEAN NOT NULL DEFAULT TRUE,
+  CONSTRAINT "pk_iec62443_requirements" PRIMARY KEY ("node_id")
+);
+
+-- NIST SP 800-53 Rev 5 control nodes bridging ATT&CK (CTID), OpenCRE, and IEC 62443 (NIST SP 800-82).
+CREATE TABLE "public"."nist80053_controls" (
+  "node_id" VARCHAR(255) NOT NULL,
+  "control_id" VARCHAR(32) NOT NULL UNIQUE,
+  "control_family" VARCHAR(64) NULL,
+  "revision" VARCHAR(32) NOT NULL DEFAULT 'Rev 5',
+  CONSTRAINT "pk_nist80053_controls" PRIMARY KEY ("node_id")
+);
+
+-- OWASP OpenCRE Common Requirement Enumeration hub nodes (CC0-1.0).
+CREATE TABLE "public"."opencre_items" (
+  "node_id" VARCHAR(255) NOT NULL,
+  "cre_id" VARCHAR(64) NOT NULL UNIQUE,
+  "tags" TEXT NULL,
+  CONSTRAINT "pk_opencre_items" PRIMARY KEY ("node_id")
+);
+
+-- The 7 STRIDE-LM threat modeling categories (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege, Lateral Movement).
+CREATE TABLE "public"."stride_lm_categories" (
+  "node_id" VARCHAR(255) NOT NULL,
+  "stride_code" "public"."stride_lm_code" NOT NULL UNIQUE,
+  "negated_property" VARCHAR(128) NOT NULL,
+  CONSTRAINT "pk_stride_lm_categories" PRIMARY KEY ("node_id")
+);
+
+ALTER TABLE "public"."asvs_requirements" ADD CONSTRAINT "rel_asvs_node" FOREIGN KEY ("node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."attack_entities" ADD CONSTRAINT "rel_attack_node" FOREIGN KEY ("node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."capec_patterns" ADD CONSTRAINT "rel_capec_node" FOREIGN KEY ("node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."cwe_weaknesses" ADD CONSTRAINT "rel_cwe_node" FOREIGN KEY ("node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."d3fend_entities" ADD CONSTRAINT "rel_d3fend_node" FOREIGN KEY ("node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."graph_edges" ADD CONSTRAINT "rel_edges_source" FOREIGN KEY ("source_node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."graph_edges" ADD CONSTRAINT "rel_edges_target" FOREIGN KEY ("target_node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."emb3d_entities" ADD CONSTRAINT "rel_emb3d_node" FOREIGN KEY ("node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."iec62443_requirements" ADD CONSTRAINT "rel_iec_node" FOREIGN KEY ("node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."nist80053_controls" ADD CONSTRAINT "rel_nist_node" FOREIGN KEY ("node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."graph_nodes" ADD CONSTRAINT "rel_nodes_framework" FOREIGN KEY ("framework_id") REFERENCES "public"."frameworks" ("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+ALTER TABLE "public"."opencre_items" ADD CONSTRAINT "rel_opencre_node" FOREIGN KEY ("node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+ALTER TABLE "public"."stride_lm_categories" ADD CONSTRAINT "rel_stride_node" FOREIGN KEY ("node_id") REFERENCES "public"."graph_nodes" ("canonical_id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+CREATE INDEX "idx_graph_nodes_framework" ON "public"."graph_nodes" ("framework_id");
+CREATE INDEX "idx_graph_nodes_type" ON "public"."graph_nodes" ("entity_type");
+CREATE INDEX "idx_graph_nodes_ext_id" ON "public"."graph_nodes" ("external_id");
+CREATE INDEX "idx_asvs_ver_chapter" ON "public"."asvs_requirements" ("asvs_version", "chapter_id");
+CREATE INDEX "idx_attack_domain" ON "public"."attack_entities" ("attack_domain");
+CREATE UNIQUE INDEX "uq_graph_edges_quad" ON "public"."graph_edges" ("source_node_id", "target_node_id", "relationship_type", "provenance");
+CREATE INDEX "idx_graph_edges_source" ON "public"."graph_edges" ("source_node_id");
+CREATE INDEX "idx_graph_edges_target" ON "public"."graph_edges" ("target_node_id");
+CREATE INDEX "idx_graph_edges_rel_type" ON "public"."graph_edges" ("relationship_type");
+CREATE INDEX "idx_iec_part_fr" ON "public"."iec62443_requirements" ("standard_part", "fr_id");
+CREATE INDEX "idx_iec_base_num" ON "public"."iec62443_requirements" ("base_number");
+
+-- Views
+CREATE OR REPLACE VIEW "public"."v_asvs_version_crosswalk" AS
+SELECT n5.external_id AS asvs_5_id, r5.chapter_id AS asvs_5_chapter, n5.description AS asvs_5_description, n4.external_id AS asvs_4_id, n4.description AS asvs_4_description FROM public.asvs_requirements r5 JOIN public.graph_nodes n5 ON n5.canonical_id = r5.node_id LEFT JOIN public.graph_edges e ON e.source_node_id = n5.canonical_id AND e.relationship_type = 'supersedes_version' LEFT JOIN public.graph_nodes n4 ON n4.canonical_id = e.target_node_id WHERE r5.asvs_version = '5.0.0';
+
+CREATE OR REPLACE VIEW "public"."v_attack_defenses" AS
+SELECT t.domain AS attack_domain, t.external_id AS attack_id, t.name AS attack_name, s.framework_id::text AS defense_framework, s.external_id AS defense_id, s.name AS defense_name, e.relationship_type, e.provenance FROM public.graph_edges e JOIN public.graph_nodes s ON s.canonical_id = e.source_node_id JOIN public.graph_nodes t ON t.canonical_id = e.target_node_id WHERE t.framework_id = 'mitre_attack' AND t.entity_type IN ('technique', 'sub_technique') AND e.relationship_type IN ('defends_against', 'mitigates');
+
+CREATE OR REPLACE VIEW "public"."v_graph_edges_enriched" AS
+SELECT e.id AS edge_id, s.framework_id::text AS source_framework, s.external_id AS source_external_id, s.name AS source_name, e.relationship_type, t.framework_id::text AS target_framework, t.external_id AS target_external_id, t.name AS target_name, e.provenance, e.confidence::text AS confidence FROM public.graph_edges e JOIN public.graph_nodes s ON s.canonical_id = e.source_node_id JOIN public.graph_nodes t ON t.canonical_id = e.target_node_id;
+
+CREATE OR REPLACE VIEW "public"."v_iec62443_traceability" AS
+SELECT r.standard_part::text AS standard_part, r.fr_id, n.external_id AS iec_id, n.name AS iec_title, other.framework_id::text AS related_framework, other.external_id AS related_id, other.name AS related_name, e.relationship_type, e.provenance FROM public.iec62443_requirements r JOIN public.graph_nodes n ON n.canonical_id = r.node_id JOIN public.graph_edges e ON (e.source_node_id = n.canonical_id OR e.target_node_id = n.canonical_id) JOIN public.graph_nodes other ON other.canonical_id = CASE   WHEN e.source_node_id = n.canonical_id THEN e.target_node_id ELSE e.source_node_id END WHERE other.framework_id NOT IN ('iec_62443_3_3', 'iec_62443_4_2');
+
+CREATE OR REPLACE VIEW "public"."v_stride_lm_threat_matrix" AS
+SELECT st.external_id AS stride_code, st.name AS stride_name, src.framework_id::text AS entity_framework, src.entity_type, src.external_id, src.name AS entity_name, e.provenance, e.confidence::text AS confidence FROM public.graph_edges e JOIN public.graph_nodes src ON src.canonical_id = e.source_node_id JOIN public.graph_nodes st ON st.canonical_id = e.target_node_id WHERE e.relationship_type = 'maps_to_stride_lm' AND st.framework_id = 'stride_lm';
+
