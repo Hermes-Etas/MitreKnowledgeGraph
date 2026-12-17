@@ -104,6 +104,7 @@ entity "public.graph_nodes" as tbl_graph_nodes {
   * is_deprecated : bool
   * is_revoked : bool
     reference_url : string
+    source_citation : string
     metadata_json : json
 }
 
@@ -130,6 +131,25 @@ entity "public.nist80053_controls" as tbl_nist80053_controls {
   * control_id : string
     control_family : string
   * revision : string
+}
+
+entity "public.node_embeddings" as tbl_node_embeddings {
+  * node_id : string <<PK>>
+  --
+  * model_name : string
+  * dimensions : int
+  * text_hash : string
+  * updated_at : timestamp
+}
+
+entity "public.node_semantic_links" as tbl_node_semantic_links {
+  * id : bigint <<PK>>
+  --
+  * source_node_id : string
+  * target_node_id : string
+  * relatedness_score : decimal
+  * model_name : string
+  * is_cross_framework : bool
 }
 
 entity "public.opencre_items" as tbl_opencre_items {
@@ -190,6 +210,18 @@ class "v_iec62443_traceability" as view_iec62443_traceability <<view>> {
   provenance : string
 }
 
+class "v_semantic_relatedness" as view_semantic_relatedness <<view>> {
+  source_framework : string
+  source_external_id : string
+  source_name : string
+  target_framework : string
+  target_external_id : string
+  target_name : string
+  relatedness_score : decimal
+  is_cross_framework : bool
+  model_name : string
+}
+
 class "v_stride_lm_threat_matrix" as view_stride_lm_threat_matrix <<view>> {
   stride_code : string
   stride_name : string
@@ -238,9 +270,12 @@ tbl_d3fend_entities ||--|| tbl_graph_nodes : rel_d3fend_node
 tbl_graph_edges }o--|| tbl_graph_nodes : rel_edges_source
 tbl_graph_edges }o--|| tbl_graph_nodes : rel_edges_target
 tbl_emb3d_entities ||--|| tbl_graph_nodes : rel_emb3d_node
+tbl_node_embeddings ||--|| tbl_graph_nodes : rel_embed_node
 tbl_iec62443_requirements ||--|| tbl_graph_nodes : rel_iec_node
 tbl_nist80053_controls ||--|| tbl_graph_nodes : rel_nist_node
 tbl_graph_nodes }o--|| tbl_frameworks : rel_nodes_framework
 tbl_opencre_items ||--|| tbl_graph_nodes : rel_opencre_node
+tbl_node_semantic_links }o--|| tbl_graph_nodes : rel_semlink_source
+tbl_node_semantic_links }o--|| tbl_graph_nodes : rel_semlink_target
 tbl_stride_lm_categories ||--|| tbl_graph_nodes : rel_stride_node
 @enduml

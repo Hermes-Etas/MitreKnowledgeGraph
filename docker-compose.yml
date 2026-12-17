@@ -1,0 +1,59 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: mitre-kg-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-mitrekg}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-mitrekg}
+      POSTGRES_DB: ${POSTGRES_DB:-mitre_kg}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./model/exports/postgres.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./sql/02_indexes_and_search.sql:/docker-entrypoint-initdb.d/02_indexes_and_search.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-mitrekg} -d ${POSTGRES_DB:-mitre_kg}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  nocodb:
+    image: nocodb/nocodb:latest
+    container_name: mitre-kg-nocodb
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NC_AUTH_JWT_SECRET: ${NC_AUTH_JWT_SECRET:-change-me-in-production-mitre-kg-secret}
+      NC_PUBLIC_URL: ${NC_PUBLIC_URL:-http://localhost:8080}
+      NC_TELEMETRY_ENABLED: "false"
+    ports:
+      - "${NOCODB_PORT:-8080}:8080"
+    volumes:
+      - nocodb_data:/usr/app/data
+
+  loader:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INSTALL_EMBEDDINGS: ${INSTALL_EMBEDDINGS:-false}
+    container_name: mitre-kg-loader
+    profiles: ["load"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-mitrekg}:${POSTGRES_PASSWORD:-mitrekg}@postgres:5432/${POSTGRES_DB:-mitre_kg}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-small-en-v1.5}
+      EMBEDDING_API_URL: ${EMBEDDING_API_URL:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+
+volumes:
+  pgdata:
+  nocodb_data:

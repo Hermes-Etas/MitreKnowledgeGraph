@@ -1,9 +1,10 @@
 [project]
 name = "mitre-knowledge-graph"
-version = "0.2.0"
+version = "1.0.0"
 description = "Unified MITRE ATT&CK, D3FEND, EMB3D, OWASP ASVS, STRIDE-LM, and IEC 62443 knowledge graph"
 requires-python = ">=3.12"
 dependencies = [
+    "psycopg[binary]>=3.2",
     "pydantic>=2.7",
     "pypdf>=5.0",
     "pyyaml>=6.0",
@@ -11,6 +12,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+embeddings = [
+    "fastembed>=0.4",
+]
 dev = [
     "pytest>=8.0",
 ]

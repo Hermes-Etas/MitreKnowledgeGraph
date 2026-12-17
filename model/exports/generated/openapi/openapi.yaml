@@ -510,6 +510,98 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Nist80053Controls'
+  /api/v1/node_embeddings:
+    get:
+      operationId: listNodeEmbeddings
+      summary: List node_embeddings
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NodeEmbeddings'
+    post:
+      operationId: createNodeEmbeddings
+      summary: Create node_embeddings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NodeEmbeddings'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NodeEmbeddings'
+  /api/v1/node_embeddings/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getNodeEmbeddings
+      summary: Get node_embeddings by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NodeEmbeddings'
+  /api/v1/node_semantic_links:
+    get:
+      operationId: listNodeSemanticLinks
+      summary: List node_semantic_links
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NodeSemanticLinks'
+    post:
+      operationId: createNodeSemanticLinks
+      summary: Create node_semantic_links
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NodeSemanticLinks'
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NodeSemanticLinks'
+  /api/v1/node_semantic_links/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      operationId: getNodeSemanticLinks
+      summary: Get node_semantic_links by ID
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NodeSemanticLinks'
   /api/v1/opencre_items:
     get:
       operationId: listOpencreItems
@@ -654,6 +746,19 @@ paths:
                 type: array
                 items:
                   $ref: '#/components/schemas/VIec62443TraceabilityView'
+  /api/v1/views/v_semantic_relatedness:
+    get:
+      operationId: queryViewVSemanticRelatedness
+      summary: Query view v_semantic_relatedness
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VSemanticRelatednessView'
   /api/v1/views/v_stride_lm_threat_matrix:
     get:
       operationId: queryViewVStrideLmThreatMatrix
@@ -1080,6 +1185,11 @@ components:
         reference_url:
           type: [string, 'null']
           maxLength: 1024
+          description: "Direct URL to official authoritative source item"
+        source_citation:
+          type: [string, 'null']
+          maxLength: 255
+          description: "Normative citation, e.g. IEC 62443-3-3:2019 Clause 5.3 (SR 1.1)"
         metadata_json:
           type: [object, 'null']
           description: "Raw framework-specific extension attributes"
@@ -1159,6 +1269,62 @@ components:
         - node_id
         - control_id
         - revision
+    NodeEmbeddings:
+      type: object
+      description: "Transformer embedding metadata per graph node; pgvector column vector(384) and HNSW index are attached by sql/02_indexes_and_search.sql."
+      properties:
+        node_id:
+          type: string
+          maxLength: 255
+        model_name:
+          type: string
+          maxLength: 128
+          description: "e.g. BAAI/bge-small-en-v1.5"
+        dimensions:
+          type: integer
+          format: int32
+        text_hash:
+          type: string
+          maxLength: 64
+          description: "SHA-256 of embedded text for incremental updates"
+        updated_at:
+          type: string
+          format: date-time
+      required:
+        - node_id
+        - model_name
+        - dimensions
+        - text_hash
+        - updated_at
+    NodeSemanticLinks:
+      type: object
+      description: "Precomputed top-K transformer similarity links (0.0000 to 1.0000) so NocoDB users can browse semantic relatedness without vector SQL."
+      properties:
+        id:
+          type: integer
+          format: int64
+        source_node_id:
+          type: string
+          maxLength: 255
+        target_node_id:
+          type: string
+          maxLength: 255
+        relatedness_score:
+          type: string
+          format: decimal
+          description: "Cosine similarity clamped to [0.0000, 1.0000]"
+        model_name:
+          type: string
+          maxLength: 128
+        is_cross_framework:
+          type: boolean
+      required:
+        - id
+        - source_node_id
+        - target_node_id
+        - relatedness_score
+        - model_name
+        - is_cross_framework
     OpencreItems:
       type: object
       description: "OWASP OpenCRE Common Requirement Enumeration hub nodes (CC0-1.0)."
@@ -1270,6 +1436,29 @@ components:
         relationship_type:
           type: string
         provenance:
+          type: string
+    VSemanticRelatednessView:
+      type: object
+      description: "Human-readable view of transformer-derived semantic relatedness scores (0.00 to 1.00) across frameworks for NocoDB."
+      properties:
+        source_framework:
+          type: string
+        source_external_id:
+          type: string
+        source_name:
+          type: string
+        target_framework:
+          type: string
+        target_external_id:
+          type: string
+        target_name:
+          type: string
+        relatedness_score:
+          type: string
+          format: decimal
+        is_cross_framework:
+          type: boolean
+        model_name:
           type: string
     VStrideLmThreatMatrixView:
       type: object

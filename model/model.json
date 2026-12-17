@@ -647,7 +647,15 @@
           "name": "reference_url",
           "type": "string",
           "length": 1024,
-          "nullable": true
+          "nullable": true,
+          "notes": "Direct URL to official authoritative source item"
+        },
+        {
+          "name": "source_citation",
+          "type": "string",
+          "length": 255,
+          "nullable": true,
+          "notes": "Normative citation, e.g. IEC 62443-3-3:2019 Clause 5.3 (SR 1.1)"
         },
         {
           "name": "metadata_json",
@@ -817,6 +825,118 @@
           "length": 32,
           "nullable": false,
           "default": "'Rev 5'"
+        }
+      ]
+    },
+    "tbl_node_embeddings": {
+      "id": "tbl_node_embeddings",
+      "schema": "public",
+      "name": "node_embeddings",
+      "notes": "Transformer embedding metadata per graph node; pgvector column vector(384) and HNSW index are attached by sql/02_indexes_and_search.sql.",
+      "columns": [
+        {
+          "name": "node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false,
+          "primaryKey": true
+        },
+        {
+          "name": "model_name",
+          "type": "string",
+          "length": 128,
+          "nullable": false,
+          "notes": "e.g. BAAI/bge-small-en-v1.5"
+        },
+        {
+          "name": "dimensions",
+          "type": "int",
+          "nullable": false,
+          "default": "384"
+        },
+        {
+          "name": "text_hash",
+          "type": "string",
+          "length": 64,
+          "nullable": false,
+          "notes": "SHA-256 of embedded text for incremental updates"
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "nullable": false,
+          "default": "CURRENT_TIMESTAMP"
+        }
+      ]
+    },
+    "tbl_node_semantic_links": {
+      "id": "tbl_node_semantic_links",
+      "schema": "public",
+      "name": "node_semantic_links",
+      "notes": "Precomputed top-K transformer similarity links (0.0000 to 1.0000) so NocoDB users can browse semantic relatedness without vector SQL.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "nullable": false,
+          "primaryKey": true,
+          "identity": true
+        },
+        {
+          "name": "source_node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false
+        },
+        {
+          "name": "target_node_id",
+          "type": "string",
+          "length": 255,
+          "nullable": false
+        },
+        {
+          "name": "relatedness_score",
+          "type": "decimal",
+          "nullable": false,
+          "notes": "Cosine similarity clamped to [0.0000, 1.0000]"
+        },
+        {
+          "name": "model_name",
+          "type": "string",
+          "length": 128,
+          "nullable": false
+        },
+        {
+          "name": "is_cross_framework",
+          "type": "bool",
+          "nullable": false,
+          "default": "true"
+        }
+      ],
+      "indexes": [
+        {
+          "id": "uq_semantic_links_pair",
+          "name": "uq_semantic_links_pair",
+          "columns": [
+            "source_node_id",
+            "target_node_id",
+            "model_name"
+          ],
+          "unique": true
+        },
+        {
+          "id": "idx_semantic_links_score",
+          "name": "idx_semantic_links_score",
+          "columns": [
+            "relatedness_score"
+          ]
+        },
+        {
+          "id": "idx_semantic_links_src",
+          "name": "idx_semantic_links_src",
+          "columns": [
+            "source_node_id"
+          ]
         }
       ]
     },
@@ -1047,6 +1167,53 @@
       ],
       "sql": {
         "postgres": "SELECT r.standard_part::text AS standard_part, r.fr_id, n.external_id AS iec_id, n.name AS iec_title, other.framework_id::text AS related_framework, other.external_id AS related_id, other.name AS related_name, e.relationship_type, e.provenance FROM public.iec62443_requirements r JOIN public.graph_nodes n ON n.canonical_id = r.node_id JOIN public.graph_edges e ON (e.source_node_id = n.canonical_id OR e.target_node_id = n.canonical_id) JOIN public.graph_nodes other ON other.canonical_id = CASE   WHEN e.source_node_id = n.canonical_id THEN e.target_node_id ELSE e.source_node_id END WHERE other.framework_id NOT IN ('iec_62443_3_3', 'iec_62443_4_2');"
+      }
+    },
+    "view_semantic_relatedness": {
+      "id": "view_semantic_relatedness",
+      "schema": "public",
+      "name": "v_semantic_relatedness",
+      "notes": "Human-readable view of transformer-derived semantic relatedness scores (0.00 to 1.00) across frameworks for NocoDB.",
+      "columns": [
+        {
+          "name": "source_framework",
+          "type": "string"
+        },
+        {
+          "name": "source_external_id",
+          "type": "string"
+        },
+        {
+          "name": "source_name",
+          "type": "string"
+        },
+        {
+          "name": "target_framework",
+          "type": "string"
+        },
+        {
+          "name": "target_external_id",
+          "type": "string"
+        },
+        {
+          "name": "target_name",
+          "type": "string"
+        },
+        {
+          "name": "relatedness_score",
+          "type": "decimal"
+        },
+        {
+          "name": "is_cross_framework",
+          "type": "bool"
+        },
+        {
+          "name": "model_name",
+          "type": "string"
+        }
+      ],
+      "sql": {
+        "postgres": "SELECT s.framework_id::text AS source_framework, s.external_id AS source_external_id, s.name AS source_name, t.framework_id::text AS target_framework, t.external_id AS target_external_id, t.name AS target_name, l.relatedness_score, l.is_cross_framework, l.model_name FROM public.node_semantic_links l JOIN public.graph_nodes s ON s.canonical_id = l.source_node_id JOIN public.graph_nodes t ON t.canonical_id = l.target_node_id ORDER BY l.relatedness_score DESC;"
       }
     },
     "view_stride_lm_threat_matrix": {
@@ -1297,6 +1464,22 @@
       "onDelete": "CASCADE",
       "onUpdate": "CASCADE"
     },
+    "rel_embed_node": {
+      "id": "rel_embed_node",
+      "kind": "fk",
+      "name": "rel_embed_node",
+      "fromEntity": "tbl_node_embeddings",
+      "fromColumns": [
+        "node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
     "rel_iec_node": {
       "id": "rel_iec_node",
       "kind": "fk",
@@ -1358,6 +1541,38 @@
         "canonical_id"
       ],
       "cardinality": "1:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_semlink_source": {
+      "id": "rel_semlink_source",
+      "kind": "fk",
+      "name": "rel_semlink_source",
+      "fromEntity": "tbl_node_semantic_links",
+      "fromColumns": [
+        "source_node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "N:1",
+      "onDelete": "CASCADE",
+      "onUpdate": "CASCADE"
+    },
+    "rel_semlink_target": {
+      "id": "rel_semlink_target",
+      "kind": "fk",
+      "name": "rel_semlink_target",
+      "fromEntity": "tbl_node_semantic_links",
+      "fromColumns": [
+        "target_node_id"
+      ],
+      "toEntity": "tbl_graph_nodes",
+      "toColumns": [
+        "canonical_id"
+      ],
+      "cardinality": "N:1",
       "onDelete": "CASCADE",
       "onUpdate": "CASCADE"
     },

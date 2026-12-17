@@ -199,7 +199,8 @@ def build_model() -> None:
                     col("domain", "string", length=64, nullable=True, notes="Sub-domain or standard version"),
                     col("is_deprecated", "bool", default="false"),
                     col("is_revoked", "bool", default="false"),
-                    col("reference_url", "string", length=1024, nullable=True),
+                    col("reference_url", "string", length=1024, nullable=True, notes="Direct URL to official authoritative source item"),
+                    col("source_citation", "string", length=255, nullable=True, notes="Normative citation, e.g. IEC 62443-3-3:2019 Clause 5.3 (SR 1.1)"),
                     col("metadata_json", "json", nullable=True, notes="Raw framework-specific extension attributes"),
                 ],
                 "indexes": [
@@ -385,6 +386,43 @@ def build_model() -> None:
                     col("negated_property", "string", length=128),
                 ],
             },
+            {
+                "id": "tbl_node_embeddings",
+                "schema": "public",
+                "name": "node_embeddings",
+                "notes": "Transformer embedding metadata per graph node; pgvector column vector(384) and HNSW index are attached by sql/02_indexes_and_search.sql.",
+                "columns": [
+                    col("node_id", "string", length=255, pk=True),
+                    col("model_name", "string", length=128, notes="e.g. BAAI/bge-small-en-v1.5"),
+                    col("dimensions", "int", default="384"),
+                    col("text_hash", "string", length=64, notes="SHA-256 of embedded text for incremental updates"),
+                    col("updated_at", "timestamp", default="CURRENT_TIMESTAMP"),
+                ],
+            },
+            {
+                "id": "tbl_node_semantic_links",
+                "schema": "public",
+                "name": "node_semantic_links",
+                "notes": "Precomputed top-K transformer similarity links (0.0000 to 1.0000) so NocoDB users can browse semantic relatedness without vector SQL.",
+                "columns": [
+                    col("id", "bigint", pk=True, identity=True),
+                    col("source_node_id", "string", length=255),
+                    col("target_node_id", "string", length=255),
+                    col("relatedness_score", "decimal", notes="Cosine similarity clamped to [0.0000, 1.0000]"),
+                    col("model_name", "string", length=128),
+                    col("is_cross_framework", "bool", default="true"),
+                ],
+                "indexes": [
+                    {
+                        "id": "uq_semantic_links_pair",
+                        "name": "uq_semantic_links_pair",
+                        "columns": ["source_node_id", "target_node_id", "model_name"],
+                        "unique": True,
+                    },
+                    {"id": "idx_semantic_links_score", "name": "idx_semantic_links_score", "columns": ["relatedness_score"], "unique": False},
+                    {"id": "idx_semantic_links_src", "name": "idx_semantic_links_src", "columns": ["source_node_id"], "unique": False},
+                ],
+            },
         ]
 
         for tbl in tables:
@@ -405,6 +443,9 @@ def build_model() -> None:
             ("rel_opencre_node", "tbl_opencre_items", ["node_id"], "tbl_graph_nodes", ["canonical_id"], "1:1", "CASCADE"),
             ("rel_nist_node", "tbl_nist80053_controls", ["node_id"], "tbl_graph_nodes", ["canonical_id"], "1:1", "CASCADE"),
             ("rel_stride_node", "tbl_stride_lm_categories", ["node_id"], "tbl_graph_nodes", ["canonical_id"], "1:1", "CASCADE"),
+            ("rel_embed_node", "tbl_node_embeddings", ["node_id"], "tbl_graph_nodes", ["canonical_id"], "1:1", "CASCADE"),
+            ("rel_semlink_source", "tbl_node_semantic_links", ["source_node_id"], "tbl_graph_nodes", ["canonical_id"], "N:1", "CASCADE"),
+            ("rel_semlink_target", "tbl_node_semantic_links", ["target_node_id"], "tbl_graph_nodes", ["canonical_id"], "N:1", "CASCADE"),
         ]
         for rid, frm, fcols, to, tcols, card, on_del in relationships:
             client.call(
@@ -566,6 +607,35 @@ def build_model() -> None:
                         "LEFT JOIN public.graph_edges e ON e.source_node_id = n5.canonical_id AND e.relationship_type = 'supersedes_version' "
                         "LEFT JOIN public.graph_nodes n4 ON n4.canonical_id = e.target_node_id "
                         "WHERE r5.asvs_version = '5.0.0';"
+                    )
+                },
+            },
+            {
+                "id": "view_semantic_relatedness",
+                "schema": "public",
+                "name": "v_semantic_relatedness",
+                "notes": "Human-readable view of transformer-derived semantic relatedness scores (0.00 to 1.00) across frameworks for NocoDB.",
+                "columns": [
+                    {"name": "source_framework", "type": "string"},
+                    {"name": "source_external_id", "type": "string"},
+                    {"name": "source_name", "type": "string"},
+                    {"name": "target_framework", "type": "string"},
+                    {"name": "target_external_id", "type": "string"},
+                    {"name": "target_name", "type": "string"},
+                    {"name": "relatedness_score", "type": "decimal"},
+                    {"name": "is_cross_framework", "type": "bool"},
+                    {"name": "model_name", "type": "string"},
+                ],
+                "sql": {
+                    "postgres": (
+                        "SELECT s.framework_id::text AS source_framework, s.external_id AS source_external_id, "
+                        "s.name AS source_name, t.framework_id::text AS target_framework, "
+                        "t.external_id AS target_external_id, t.name AS target_name, "
+                        "l.relatedness_score, l.is_cross_framework, l.model_name "
+                        "FROM public.node_semantic_links l "
+                        "JOIN public.graph_nodes s ON s.canonical_id = l.source_node_id "
+                        "JOIN public.graph_nodes t ON t.canonical_id = l.target_node_id "
+                        "ORDER BY l.relatedness_score DESC;"
                     )
                 },
             },

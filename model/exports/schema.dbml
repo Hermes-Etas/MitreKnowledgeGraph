@@ -112,7 +112,8 @@ Table graph_nodes {
   domain string(64) [note: 'Sub-domain or standard version']
   is_deprecated bool [not null, default: `false`]
   is_revoked bool [not null, default: `false`]
-  reference_url string(1024)
+  reference_url string(1024) [note: 'Direct URL to official authoritative source item']
+  source_citation string(255) [note: 'Normative citation, e.g. IEC 62443-3-3:2019 Clause 5.3 (SR 1.1)']
   metadata_json json [note: 'Raw framework-specific extension attributes']
 
   indexes {
@@ -153,6 +154,31 @@ Table nist80053_controls {
   Note: 'NIST SP 800-53 Rev 5 control nodes bridging ATT&CK (CTID), OpenCRE, and IEC 62443 (NIST SP 800-82).'
 }
 
+Table node_embeddings {
+  node_id string(255) [pk, not null]
+  model_name string(128) [not null, note: 'e.g. BAAI/bge-small-en-v1.5']
+  dimensions int [not null, default: `384`]
+  text_hash string(64) [not null, note: 'SHA-256 of embedded text for incremental updates']
+  updated_at timestamp [not null, default: `CURRENT_TIMESTAMP`]
+  Note: 'Transformer embedding metadata per graph node; pgvector column vector(384) and HNSW index are attached by sql/02_indexes_and_search.sql.'
+}
+
+Table node_semantic_links {
+  id bigint [pk, not null, increment]
+  source_node_id string(255) [not null]
+  target_node_id string(255) [not null]
+  relatedness_score decimal [not null, note: 'Cosine similarity clamped to [0.0000, 1.0000]']
+  model_name string(128) [not null]
+  is_cross_framework bool [not null, default: `true`]
+
+  indexes {
+    (source_node_id, target_node_id, model_name) [unique, name: 'uq_semantic_links_pair']
+    relatedness_score [name: 'idx_semantic_links_score']
+    source_node_id [name: 'idx_semantic_links_src']
+  }
+  Note: 'Precomputed top-K transformer similarity links (0.0000 to 1.0000) so NocoDB users can browse semantic relatedness without vector SQL.'
+}
+
 Table opencre_items {
   node_id string(255) [pk, not null]
   cre_id string(64) [not null, unique]
@@ -175,8 +201,11 @@ Ref: d3fend_entities.node_id - graph_nodes.canonical_id
 Ref: graph_edges.source_node_id > graph_nodes.canonical_id
 Ref: graph_edges.target_node_id > graph_nodes.canonical_id
 Ref: emb3d_entities.node_id - graph_nodes.canonical_id
+Ref: node_embeddings.node_id - graph_nodes.canonical_id
 Ref: iec62443_requirements.node_id - graph_nodes.canonical_id
 Ref: nist80053_controls.node_id - graph_nodes.canonical_id
 Ref: graph_nodes.framework_id > frameworks.id
 Ref: opencre_items.node_id - graph_nodes.canonical_id
+Ref: node_semantic_links.source_node_id > graph_nodes.canonical_id
+Ref: node_semantic_links.target_node_id > graph_nodes.canonical_id
 Ref: stride_lm_categories.node_id - graph_nodes.canonical_id

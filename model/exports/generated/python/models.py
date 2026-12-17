@@ -164,6 +164,7 @@ class GraphNodes(BaseModel):
     is_deprecated: bool
     is_revoked: bool
     reference_url: str | None = None
+    source_citation: str | None = None
     metadata_json: dict[str, Any] | None = None
 
 
@@ -188,6 +189,23 @@ class Nist80053Controls(BaseModel):
     control_id: str
     control_family: str | None = None
     revision: str
+
+
+class NodeEmbeddings(BaseModel):
+    node_id: str
+    model_name: str
+    dimensions: int
+    text_hash: str
+    updated_at: datetime
+
+
+class NodeSemanticLinks(BaseModel):
+    id: int
+    source_node_id: str
+    target_node_id: str
+    relatedness_score: Decimal
+    model_name: str
+    is_cross_framework: bool
 
 
 class OpencreItems(BaseModel):
